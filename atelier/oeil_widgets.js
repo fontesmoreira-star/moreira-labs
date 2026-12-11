@@ -2,7 +2,7 @@
    Widgets : coupe de l'œil humain à explorer, test de la tache aveugle et coupe de la rétine (lumière qui traverse les neurones),
    arbre de parenté avec la fiche des yeux de chaque organisme, et étapes de l'évolution de l'œil (de la tache de photorécepteurs
    au cristallin déformable). */
-Store.key = "tes-th3-oeil-v1";
+Store.key = "tes-th3-oeil-labs-v1"; // Moreira Labs : clé distincte du site svt (même origine github.io), pour ne pas mélanger les progressions
 const WID = {}, LIVE = {};
 const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
 const xst = () => S.x;
@@ -41,10 +41,10 @@ function eyeSVG(Wd, F, sel) {
   g.push(`<ellipse cx="${lx.toFixed(1)}" cy="${cy}" rx="${(R * 0.13).toFixed(1)}" ry="${(R * 0.31).toFixed(1)}" style="fill:${hl("cri") ? "var(--accent)" : "var(--surface)"};fill-opacity:${hl("cri") ? 0.45 : 1};stroke:${st("cri", "var(--ink)")};stroke-width:${sw("cri", 2)}"/>`);
   const fx = cx + rr, ray = s => `<polyline points="${P(6, cy + s * R * 0.48)} ${P(cx - R * 1.3, cy + s * R * 0.48)} ${P(lx, cy + s * R * 0.2)} ${P(fx, cy)}" style="fill:none;stroke:var(--warn);stroke-width:2" stroke-dasharray="6 4"/>`;
   g.push(ray(-1) + ray(1));
-  const MK = { cor: [cx - R * 1.27, cy - R * 0.62], iri: [ix, cy - R * 0.82], cri: [lx, cy], mus: [lx - R * 0.02, cy + R * 0.86], hum: [cx + R * 0.15, cy - R * 0.35], ret: [cx + R * 0.72, cy - R * 0.62], ner: [Math.min(Wd - 24, cx + R * 1.2), cy + R * 0.17] };
+  const MK = { cor: [cx - R * 0.84, cy - R * 0.56], iri: [ix, cy - R * 0.82], cri: [lx, cy], mus: [lx - R * 0.02, cy + R * 0.86], hum: [cx + R * 0.15, cy - R * 0.35], ret: [cx + R * 0.72, cy - R * 0.62], ner: [Math.min(Wd - 24, cx + R * 1.2), cy + R * 0.17] };
   const mr = Math.max(13, Math.min(17, F * 0.7));
   Object.entries(MK).forEach(([k, [x, y]], i) => g.push(`<g class="mk" data-mk="${k}" role="button" tabindex="0" aria-label="${PARTS[k].n}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${mr}" style="fill:${hl(k) ? "var(--accent)" : "var(--surface)"};stroke:var(--accent);stroke-width:2.5"/>${sT(x, y + mr * 0.38, String(i + 1), "middle", mr * 1.05, `font-weight="800" style="fill:${hl(k) ? "var(--accent-ink)" : "var(--ink)"}"`)}</g>`));
-  g.push(sT(8, 18, "Lumière →", "start", Math.max(13, F * 0.65), `font-weight="700" style="fill:var(--warn)"`));
+  g.push(sT(8, cy - R * 0.48 - 10, "Lumière →", "start", Math.max(20, F * 0.9), `font-weight="700" style="fill:var(--warn)"`));
   return svgWrap(Wd, H, "Coupe très simplifiée de l'œil humain, avec 7 structures numérotées", g.join(""));
 }
 WID.eye = el => {

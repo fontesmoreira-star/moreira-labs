@@ -6,31 +6,31 @@ SRC = ROOT / "src"; SRC.mkdir(exist_ok=True)
 DEST = SVT / "terminale" / "theme-1"
 APPS = {
   "cycle-mouche": dict(title="Le cycle de vie de la mouche · Mission 7", h1="Comment la mouche se reproduit-elle et se développe-t-elle ?",
-      sub="Les quatre stades à la loupe, le cycle de la fiche à compléter, deux semaines dans l'élevage de la base, l'expérience de Redi et la fécondation dans l'eau ou dans l'air. Deux versions : guidée ou experte.", js=["kit.js", "mch_widgets.js", "mch_data.js", "lune.js"], css=["mouv.css", "lune.css", "chloro.css", "seve.css", "rvg.css", "mch.css"],
+      sub="Les quatre stades à la loupe, le cycle de la fiche à compléter, deux semaines dans l'élevage de la base, l'expérience de Redi et la fécondation dans l'eau ou dans l'air. Deux versions : guidée ou exigeante.", js=["kit.js", "mch_widgets.js", "mch_data.js", "lune.js", "labs.js"], css=["mouv.css", "lune.css", "chloro.css", "seve.css", "rvg.css", "mch.css", "labs.css"],
       root="5e/mission-7/reproduction", eyebrow="5e EIST · Mission 7 · Nourrir les marsonautes · Activité 4",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les animations et les TP virtuels sont des modèles simplifiés ; les données simulées sont signalées par ⚠. Lycée Français Vauban · EIST 5e."),
   "drepanocytose-paludisme": dict(title="Drépanocytose et paludisme", h1="La sélection naturelle chez l'être humain : drépanocytose et paludisme",
-      sub="Un comparateur de séquences (HbA et HbS), des globules rouges en faucille, une carte de l'Afrique et un simulateur de sélection. Deux versions : guidée ou exigeante.", js=["kit.js", "drepa_widgets.js", "drepa_data.js", "lune.js"], css=["svt.css", "mouv.css", "lune.css", "drepa.css"],
+      sub="Un comparateur de séquences (HbA et HbS), des globules rouges en faucille, une carte de l'Afrique et un simulateur de sélection. Deux versions : guidée ou exigeante.", js=["kit.js", "drepa_widgets.js", "drepa_data.js", "lune.js", "labs.js"], css=["svt.css", "mouv.css", "lune.css", "drepa.css", "labs.css"],
       root="2nde/theme-1/forces-evolutives", eyebrow="2nde SVT · Thème 1 · Chapitre 3 · Biodiversité actuelle et passée · Activité 5.1",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les séquences sont celles du gène humain de la chaîne β (30 premiers codons) ; la carte et le simulateur sont simplifiés, les valeurs approchées ou simulées sont signalées par ⚠. Lycée Français Vauban · SVT 2nde."),
   "symbioses-coevolution": dict(title="Symbioses et co-évolution", h1="Vivre ensemble pour réussir",
-      sub="Lichen au microscope, rochers nus, trèfles à nodosités, schéma fonctionnel et orchidée de Darwin : entraîne-toi sur des associations entre espèces. Deux versions : guidée ou exigeante.", js=["kit.js", "sym8_widgets.js", "sym8_data.js", "lune.js"], css=["svt.css", "mouv.css", "lune.css", "sym8.css"],
+      sub="Lichen au microscope, rochers nus, trèfles à nodosités, schéma fonctionnel et orchidée de Darwin : entraîne-toi sur des associations entre espèces. Deux versions : guidée ou exigeante.", js=["kit.js", "sym8_widgets.js", "sym8_data.js", "lune.js", "labs.js"], css=["svt.css", "mouv.css", "lune.css", "sym8.css", "labs.css"],
       root="3e/vivant-evolution/ch3-diversite-evolution", eyebrow="3e SVT · Diversité et évolution des êtres vivants · Activité 8 · Entraînement",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les résultats des expériences sont simulés et signalés ⚠. Lycée Français Vauban · SVT 3e."),
   "histoire-de-la-vie": dict(title="L'histoire de la vie sur Terre", h1="Un voyage de 600 millions d'années",
-      sub="Voyage sur la frise de l'histoire de la vie, date l'apparition des grands groupes, puis lis l'évolution des ammonites sur un graphique. Deux versions : guidée ou exigeante.", js=["kit.js", "vie7_widgets.js", "vie7_data.js", "lune.js"], css=["svt.css", "mouv.css", "lune.css", "vie7.css"],
+      sub="Voyage sur la frise de l'histoire de la vie, date l'apparition des grands groupes, puis lis l'évolution des ammonites sur un graphique. Deux versions : guidée ou exigeante.", js=["kit.js", "vie7_widgets.js", "vie7_data.js", "lune.js", "labs.js"], css=["svt.css", "mouv.css", "lune.css", "vie7.css", "labs.css"],
       root="3e/vivant-evolution/ch3-diversite-evolution", eyebrow="3e SVT · Diversité et évolution des êtres vivants · Activité 7",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les valeurs du graphique des ammonites sont approximatives (lues sur le document). Lycée Français Vauban · SVT 3e."),
-  "biodiversity-levels-dnl": dict(title="The levels of biodiversity (DNL)", h1="Species, relatives and the levels of biodiversity", lang="en", en=["lune_en.json", "pomme_en.json", "bio_en.json"], en_files=["bio_widgets.js", "bio.js"],
-      sub="Science in English: cross ducks, turn nested groups into a family tree, then explore a lake, a forest and a field. Two versions: guided or advanced.", js=["kit.js", "dnl.js", "bio_widgets.js", "bio_en_data.js", "bio.js"], css=["svt.css", "mouv.css", "bio.css", "dnl.css"],
+  "biodiversity-levels-dnl": dict(title="The levels of biodiversity (DNL)", h1="Species, relatives and the levels of biodiversity", lang="en", en=["labs_en.json", "lune_en.json", "pomme_en.json", "bio_en.json"], en_files=["bio_widgets.js", "bio.js"],
+      sub="Science in English: cross ducks, turn nested groups into a family tree, then explore a lake, a forest and a field. Two versions: guided or advanced.", js=["kit.js", "dnl.js", "bio_widgets.js", "bio_en_data.js", "bio.js", "labs.js"], css=["svt.css", "mouv.css", "bio.css", "dnl.css", "labs.css"],
       root="2nde/theme-1/echelles-biodiversite", eyebrow="Year 11 (2nde) · DNL Biology · Theme 1 · Chapter 3 · Biodiversity, past and present · Activity 1",
       foot="No data is sent: your answers stay on this device. Simulated data are flagged with ⚠. Lycée Français Vauban · DNL Biology."),
  "oeil-temoin-evolution": dict(title="L'œil, un témoin de l'évolution", h1="L'œil, un témoin de l'évolution",
-      sub="Explore l'œil humain, trouve ta tache aveugle, compare les yeux de sept êtres vivants sur un arbre de parenté, puis reconstitue les grandes étapes de l'évolution de l'œil. Deux versions : guidée ou exigeante.", js=["kit.js", "oeil_widgets.js", "oeil_data.js", "lune.js"], css=["mouv.css", "lune.css", "simc.css", "oeil.css"],
+      sub="Explore l'œil humain, trouve ta tache aveugle, compare les yeux de sept êtres vivants sur un arbre de parenté, puis reconstitue les grandes étapes de l'évolution de l'œil. Deux versions : guidée ou exigeante.", js=["kit.js", "oeil_widgets.js", "oeil_data.js", "lune.js", "labs.js"], css=["mouv.css", "lune.css", "simc.css", "oeil.css", "labs.css"],
       root="terminale/theme-3/3-2-evolution-grille-lecture", eyebrow="Terminale · Enseignement scientifique · Thème 3 · Chapitre 2 · L'évolution comme grille de lecture du monde · Activité 1",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Schémas très simplifiés, d'après la fiche « L'œil : une structure imparfaite, à l'histoire évolutive complexe ». Rétine de pieuvre ajoutée pour comparaison. Durée d'évolution de l'œil : Nilsson et Pelger, Proceedings of the Royal Society B, 1994. Lycée Français Vauban · Enseignement scientifique."),
   "traces-evolution-anatomie": dict(title="Des traces de l'évolution dans notre anatomie", h1="Des traces de l'évolution dans notre anatomie",
-      sub="Suis le détour du nerf laryngé du poisson à la girafe, découvre pourquoi les hommes ont des tétons, simule l'avenir des dents de sagesse et cherche le meilleur compromis pour le bassin humain. Deux versions : guidée ou exigeante.", js=["kit.js", "anat_widgets.js", "anat_data.js", "lune.js"], css=["mouv.css", "lune.css", "simc.css", "anat.css"],
+      sub="Suis le détour du nerf laryngé du poisson à la girafe, découvre pourquoi les hommes ont des tétons, simule l'avenir des dents de sagesse et cherche le meilleur compromis pour le bassin humain. Deux versions : guidée ou exigeante.", js=["kit.js", "anat_widgets.js", "anat_data.js", "lune.js", "labs.js"], css=["mouv.css", "lune.css", "simc.css", "anat.css", "labs.css"],
       root="terminale/theme-3/3-2-evolution-grille-lecture", eyebrow="Terminale · Enseignement scientifique · Thème 3 · Chapitre 2 · L'évolution comme grille de lecture du monde · Activité 2",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Schémas très simplifiés, d'après la fiche « Des traces de l'évolution dans l'anatomie » et la synthèse du chapitre. Longueurs du nerf laryngé : ordres de grandeur. Dents de sagesse : populations simulées ; fréquence initiale d'après Carter et Worthington, Journal of Dental Research, 2015. Bassin : modèle qualitatif. Lycée Français Vauban · Enseignement scientifique."),
 }
@@ -40,8 +40,46 @@ HEADER = """<header class="band"><div class="wrap"><div class="titles"><p class=
 <main class="wrap" id="main"><p>Chargement…</p></main>
 <footer class="wrap foot">{foot}</footer>
 <noscript><p class="wrap">Cette application a besoin de JavaScript : ouvre le lien dans Safari (pas dans l'aperçu de Teams ou de Fichiers).</p></noscript>"""
+def font_floor(css):
+    """Moreira Labs : relève à 20 px minimum (taille par défaut et réduite) toute taille de texte plus petite déclarée dans les feuilles de l'app.
+    Chaque règle concernée est redéclarée à l'identique (même sélecteur, même @media) avec font-size:max(20px, taille d'origine)."""
+    import re as _re
+    out = []; i = 0; n = len(css); stack = []
+    css = _re.sub(r"/\*.*?\*/", "", css, flags=_re.S)
+    n = len(css)
+    def walk(s, media):
+        j = 0
+        while j < len(s):
+            k = s.find("{", j)
+            if k < 0: break
+            sel = s[j:k].strip()
+            # trouve l'accolade fermante correspondante
+            d = 1; m = k + 1
+            while m < len(s) and d:
+                if s[m] == "{": d += 1
+                elif s[m] == "}": d -= 1
+                m += 1
+            body = s[k + 1:m - 1]
+            if sel.startswith("@media") or sel.startswith("@supports"):
+                walk(body, media + [sel])
+            elif sel.startswith("@"):
+                pass
+            else:
+                for fs in _re.findall(r"font-size\s*:\s*([^;}!]+)", body):
+                    v = fs.strip(); mm = _re.fullmatch(r"(\d*\.?\d+)(rem|em|px)", v)
+                    if not mm or "svg" in sel or _re.search(r"(^|[\s,>])(text|tspan)\b", sel): continue
+                    x, u = float(mm.group(1)), mm.group(2)
+                    if (u in ("rem", "em") and x < 1) or (u == "px" and x < 20):
+                        val = "20px" if u == "px" else f"max(20px,{v})"
+                        rule = f"{sel}{{font-size:{val}}}"
+                        for md in reversed(media): rule = f"{md}{{{rule}}}"
+                        out.append(rule)
+            j = m
+    walk(css, [])
+    return "\n/* Moreira Labs : tailles de texte relevées à 20 px minimum */\n" + "\n".join(dict.fromkeys(out)) + "\n"
 def build(slug, cfg):
     css = (ROOT / "core.css").read_text() + "".join("\n" + (ROOT / c).read_text() for c in cfg["css"])
+    css += font_floor(css)
     parts = {f: (ROOT / f).read_text() for f in cfg["js"]}
     pre = ""
     if cfg.get("lang") == "en":

@@ -62,3 +62,25 @@
 .red .rv{white-space:pre-wrap;overflow-wrap:anywhere}
 .part textarea.inp{min-height:9.5rem}
 @media (max-width:560px){.tabsw{flex-wrap:nowrap}#tabx{width:auto}.vchip .vl{display:none}.vchip{padding:0 .7rem;min-width:48px}}
+
+/* ===== Moreira Labs · nouveaux types de questions du moteur ===== */
+/* type « chain » : raisonnement à construire avec des étiquettes (je vois / je sais / j'en déduis) */
+.chain{list-style:none;padding:0;margin:.3rem 0;display:grid;gap:.5rem}
+.crow{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:.6rem;align-items:stretch}
+@media (max-width:640px){.crow{grid-template-columns:1fr;gap:.25rem}}
+.chain .ck{font-weight:800;color:var(--ink);display:flex;align-items:center;padding:.3rem .7rem;border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:8px;font-size:max(20px,1rem)}
+.cslot{display:flex;gap:.6rem;align-items:center;justify-content:space-between;text-align:left;min-height:56px;padding:.55rem .8rem;border-radius:12px;border:1.5px dashed var(--line);background:var(--surface);color:var(--ink);font-size:max(20px,1rem);width:100%}
+.cslot.filled{border-style:solid;border-color:var(--accent)}
+.cslot[disabled]{opacity:1;cursor:default}
+.cslot.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.cslot.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.cslot .tag{font-weight:800;flex:none}
+.cbank{display:grid;gap:.45rem;margin-top:.6rem}
+/* type « place » : cartes à placer sur une frise */
+.pcards{display:flex;flex-wrap:wrap;gap:.45rem}
+.pcard{min-height:52px;padding:.4rem .8rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:max(20px,.95rem);text-align:left}
+.pcard[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.pcard .pv{color:var(--muted)}
+.pcard.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.pcard.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+

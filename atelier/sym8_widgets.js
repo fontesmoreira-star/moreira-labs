@@ -2,7 +2,7 @@
    L'activité 8 du professeur (mycorhizes) est notée : cette app entraîne les mêmes compétences (extraire d'une expérience avec témoin,
    schéma fonctionnel des échanges, notion de co-évolution) sur d'autres associations : le lichen, les nodosités des légumineuses, l'orchidée de Darwin.
    Aucune question ni réponse de l'activité notée n'est reprise. Résultats d'expériences simulés, signalés ⚠. */
-Store.key = "svt3-evo-act8e-v1";
+Store.key = "svt3-evo-act8e-labs-v1"; // Moreira Labs : clé distincte du site svt (même origine github.io), pour ne pas mélanger les progressions
 const WID = {}, LIVE = {};
 const xst = () => { if (!S.x || typeof S.x !== "object") S.x = {}; return S.x; };
 const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };

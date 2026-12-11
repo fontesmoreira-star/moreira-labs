@@ -1,0 +1,13 @@
+/* ===== Moreira Labs · retouches communes aux activités retravaillées =====
+   Lisibilité (aucun texte sous 20 px à la taille par défaut), barre d'onglets entièrement visible, bouton Commencer. */
+/* Bouton Commencer / Reprendre, visible dès le premier écran de l'accueil */
+.startbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn.big{min-height:56px;padding:0 1.3rem;font-size:max(20px,1.05rem)}
+/* Barre d'onglets : sur tablette et ordinateur, les onglets passent à la ligne au lieu de glisser sous la pastille de version */
+@media (min-width:561px){.tabsw{flex-wrap:nowrap;align-items:flex-start}.tabsl{flex:1 1 0;flex-wrap:wrap;overflow-x:visible}#tabx{flex:none;padding-top:.45rem}}
+/* Sur téléphone, la barre défile : fondu sur le bord quand d'autres onglets sont cachés */
+@media (max-width:560px){.tabsl.more-r{-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}
+  .tabsl.more-l{-webkit-mask-image:linear-gradient(to left,#000 78%,transparent);mask-image:linear-gradient(to left,#000 78%,transparent)}
+  .tabsl.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 78%,transparent);mask-image:linear-gradient(to right,transparent,#000 18%,#000 78%,transparent)}}
+/* Textes jamais sous 20 px */
+footer[data-signature]{font-size:20px!important}

@@ -117,8 +117,17 @@ function go(v, noScroll) {
 }
 
 /* ---------- accueil ---------- */
+/* Moreira Labs : bouton Commencer / Reprendre visible dès le premier écran */
+function startBar() {
+  const r0 = IT()[RAPPEL.id], r0done = !!(r0 && r0.first), g = GROUPS.find(x => gScore(x).done < x.n), started = r0done || GROUPS.some(x => gScore(x).done);
+  let lab, act;
+  if (!r0done) { lab = started ? "▶ Reprendre : l'échauffement" : "▶ Commencer l'activité"; act = "r0"; }
+  else if (g) { lab = (started ? "▶ Reprendre : partie " : "▶ Commencer : partie ") + g.n + " · " + g.tab; act = g.id; }
+  else { lab = "✓ Activité terminée : voir mon bilan"; act = "bilan"; }
+  return `<div class="startbar"><button type="button" class="btn big" data-start="${act}">${lab}</button><button type="button" class="btn ghost" data-tovers>${LYC() ? "🎓" : "🧭"} ${VNAME()} · changer</button></div>`;
+}
 function renderHome(m) {
-  m.innerHTML = `<section class="view">
+  m.innerHTML = `<section class="view">${startBar()}
     <div class="panel"><p class="kicker">${HOME.kicker}</p><h2 class="sec-title">${HOME.title}</h2>
       <p>${nb(HOME.intro)}</p>
       <div class="box info"><p class="lab">ℹ ${HOME.lab}</p><p><b>${nb(PROBLEM)}</b></p><p>${nb(HOME.goal)}</p></div>
@@ -143,6 +152,8 @@ function renderHome(m) {
   </section>`;
   $$("[data-go]", m).forEach(b => b.onclick = () => go(b.dataset.go));
   $$("[data-mode]", m).forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  $$("[data-start]", m).forEach(b => b.onclick = () => { const a = b.dataset.start; if (a === "r0") { const n = $("#item"); if (n) { n.scrollIntoView({ block: "start", behavior: "smooth" }); const f = $("button,input,textarea", n); if (f) f.focus({ preventScroll: true }); } return; } if (a !== "bilan") { const g = grp(a), i = g.items.findIndex(x => { const st = IT()[x.id]; return !(st && st.first); }); if (i >= 0) { S.step[a] = i; save(); } } go(a); });
+  $$("[data-tovers]", m).forEach(b => b.onclick = () => { const n = $("#vers"); if (n) { n.scrollIntoView({ block: "center", behavior: "smooth" }); const c = $("[aria-checked='true']", n); if (c) c.focus({ preventScroll: true }); } });
   renderItem(RAPPEL, $("#item"));
 }
 

@@ -11,6 +11,8 @@ ITEMS.r0 = { it: RAPPEL, g: null, i: 0, label: "Accueil · " + RAPPEL.title };
 const DEF = { fs: 21, theme: null, proj: false, it: {}, itL: {}, mode: "g", view: "accueil", step: {}, x: {} };
 let S = Store.load(DEF);
 ["it", "itL", "step", "x"].forEach(k => { if (!S[k] || typeof S[k] !== "object") S[k] = {}; });
+/* Moreira Labs : graine propre à chaque élève (gardée avec sa progression) pour mélanger les propositions des QCM et les étiquettes */
+if (typeof S.qs !== "number" || !Number.isFinite(S.qs)) S.qs = (Math.random() * 1e9) | 0;
 /* ---------- deux versions dans le même fichier : guidée (g) ou exigeante (l) ---------- */
 { const q = new URLSearchParams(location.search).get("version"); if (q === HOME.vers.l.q || q === "lycee" || q === "experte") S.mode = "l"; else if (q === HOME.vers.g.q || q === "guidee") S.mode = "g"; else if (S.mode !== "l") S.mode = "g"; }
 const EXP = () => S.mode === "l";
@@ -80,10 +82,15 @@ function checkPart(p, val, self) {
     if (other) return { ok: false, msg: "✗ Faux. Ta photo montre " + NM[other[0]] + "." };
     return { ok: false, msg: val < 0.3 ? "✗ Trop tôt : les chromosomes ne sont pas encore bien visibles." : val > 0.8 ? "✗ Trop tard : la cellule est déjà en train de se couper en deux." : "✗ Presque : ta photo est prise entre deux étapes. Avance ou recule un peu." };
   }
+  if (p.t === "chain") { const n = p.slots.length, v = val || []; if (p.slots.some((s, i) => v[i] === undefined || v[i] === null)) return { ok: false, empty: true, msg: "Place une étiquette dans chaque case." }; const bad = p.slots.filter((s, i) => v[i] !== i).length; if (!bad) return { ok: true, msg: "✓ Raisonnement bien construit : chaque étiquette est à sa place." }; const trap = v.find(x => x >= n && p.no && p.no[x - n]); return { ok: false, msg: `✗ ${bad} case(s) à revoir (marquées ✗).` + (trap !== undefined ? " " + p.no[trap - n] : "") }; }
+  if (p.t === "place") { const v = val || {}; if (p.ev.some((e, i) => v[i] === undefined)) return { ok: false, empty: true, msg: "Place toutes les cartes sur la frise." }; const bad = p.ev.filter((e, i) => Math.abs(v[i] - e.t) > (p.tol || 10)).length; return bad ? { ok: false, msg: `✗ ${bad} carte(s) mal placée(s) (marquées ✗ dans la liste).` } : { ok: true, msg: "✓ Toutes les cartes sont bien placées." }; }
   if (p.t === "task") { const r = p.done(); return r.ok ? { ok: true, msg: "✓ " + p.okMsg } : { ok: false, empty: true, msg: "Termine d'abord la manipulation." }; }
   if (p.t === "loop") { const v = val || []; if (v.length < p.items.length) return { ok: false, empty: true, msg: "Place toutes les étiquettes." }; const bad = v.filter((x, i) => x !== i).length; return bad ? { ok: false, msg: `✗ ${bad} étiquette(s) mal placée(s) (marquées ✗).` } : { ok: true, msg: "✓ Boucle juste." }; }
   return { ok: true, msg: "" };
 }
+/* Moreira Labs : ordre mélangé stable (même élève, même ordre à chaque visite ; d'un élève à l'autre, ordre différent). L'identité est permise : la bonne réponse peut aussi être en A. */
+function qrng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function qord(key, n) { let h = 2166136261; for (const c of String(S.qs) + "|" + key) h = Math.imul(h ^ c.charCodeAt(0), 16777619); const rnd = qrng(h), r = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
 function order(key, n) { const base = Array.from({ length: n }, (_, i) => i); let h = 7; for (const c of key) h = (h * 31 + c.charCodeAt(0)) & 0x7fffffff; let r = shuffle(base, h); if (r.every((x, i) => x === i)) r = r.reverse(); return r; }
 
 /* ---------- documents ---------- */
@@ -118,8 +125,17 @@ function go(v, noScroll) {
 }
 
 /* ---------- accueil ---------- */
+/* Moreira Labs : bouton Commencer / Reprendre visible dès le premier écran */
+function startBar() {
+  const r0 = IT().r0, r0done = !!(r0 && r0.first), g = GROUPS.find(x => gScore(x).done < x.n), started = r0done || GROUPS.some(x => gScore(x).done);
+  let lab, act;
+  if (!r0done) { lab = started ? "▶ Reprendre : l'échauffement" : "▶ Commencer l'activité"; act = "r0"; }
+  else if (g) { lab = `▶ ${started ? "Reprendre" : "Commencer"} : partie ${g.n} · ${g.tab}`; act = g.id; }
+  else { lab = "✓ Activité terminée : voir mon bilan"; act = "bilan"; }
+  return `<div class="startbar"><button type="button" class="btn big" data-start="${act}">${lab}</button><button type="button" class="btn ghost" data-tovers>${VX().icon} ${VNAME()} · changer</button></div>`;
+}
 function renderHome(m) {
-  m.innerHTML = `<section class="view">
+  m.innerHTML = `<section class="view">${startBar()}
     <div class="panel"><p class="kicker">${HOME.kicker}</p><h2 class="sec-title">${HOME.title}</h2>
       <p>${nb(HOME.intro)}</p>
       <div class="box info"><p class="lab">ℹ ${HOME.lab}</p><p><b>${nb(PROBLEM)}</b></p><p>${nb(HOME.goal)}</p></div>
@@ -144,6 +160,8 @@ function renderHome(m) {
   </section>`;
   $$("[data-go]", m).forEach(b => b.onclick = () => go(b.dataset.go));
   $$("[data-mode]", m).forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  $$("[data-start]", m).forEach(b => b.onclick = () => { const a = b.dataset.start; if (a === "r0") { const n = $("#item"); if (n) { n.scrollIntoView({ block: "start", behavior: "smooth" }); const f = $("button,input,textarea", n); if (f) f.focus({ preventScroll: true }); } return; } if (a !== "bilan") { const g = grp(a), i = g.items.findIndex(x => { const st = IT()[x.id]; return !(st && st.first); }); if (i >= 0) { S.step[a] = i; save(); } } go(a); });
+  $$("[data-tovers]", m).forEach(b => b.onclick = () => { const n = $("#vers"); if (n) { n.scrollIntoView({ block: "center", behavior: "smooth" }); const c = $("[aria-checked='true']", n); if (c) c.focus({ preventScroll: true }); } });
   renderItem(RAPPEL, $("#item"));
 }
 
@@ -213,7 +231,7 @@ function renderPart(it, k, root) {
   const okc = r ? (r.ok ? "is-ok" : "is-bad") : "";
   if (p.t === "num") h += `<div class="row"><input id="${pid}" class="inp ${okc}" inputmode="decimal" autocomplete="off" aria-labelledby="${pid}-l" value="${esc(v || "")}"><span class="unit">${p.unit || ""}</span></div>`;
   if (p.t === "word") h += `<div class="row"><input id="${pid}" class="inp wide ${okc}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="${pid}-l" value="${esc(v || "")}" style="max-width:22rem"></div>`;
-  if (p.t === "choice") h += `<div class="opts" role="radiogroup" aria-labelledby="${pid}-l">${p.o.map((o, j) => { let cls = "", t = ""; if (checked && v === j) { cls = j === p.a ? "is-ok" : "is-bad"; t = j === p.a ? "✓ Juste" : "✗ Faux"; } return `<button type="button" class="opt ${cls}" role="radio" aria-checked="${v === j}" data-j="${j}"><span class="k">${"ABCD"[j]}</span><span>${o}</span>${t ? `<span class="tag">${t}</span>` : ""}</button>`; }).join("")}</div>`;
+  if (p.t === "choice") h += `<div class="opts" role="radiogroup" aria-labelledby="${pid}-l">${qord(id + "#" + k, p.o.length).map((j, pos) => { const o = p.o[j]; let cls = "", t = ""; if (checked && v === j) { cls = j === p.a ? "is-ok" : "is-bad"; t = j === p.a ? "✓ Juste" : "✗ Faux"; } return `<button type="button" class="opt ${cls}" role="radio" aria-checked="${v === j}" data-j="${j}"><span class="k">${"ABCD"[pos]}</span><span>${o}</span>${t ? `<span class="tag">${t}</span>` : ""}</button>`; }).join("")}</div>`;
   if (p.t === "multi") h += `<div class="opts" role="group" aria-labelledby="${pid}-l">${p.o.map((o, j) => { const on = (v || []).includes(j); return `<button type="button" class="opt" aria-pressed="${on}" aria-checked="${on}" data-j="${j}"><span class="k" style="border-radius:6px">${on ? "✓" : ""}</span><span>${o}</span></button>`; }).join("")}</div>`;
   if (p.t === "match") {
     const cur = v || {}, used = Object.values(cur), ord = order(id + k, p.rows.length); let sel = box._sel; if (sel === undefined || cur[sel] !== undefined) sel = p.rows.findIndex((r, i) => cur[i] === undefined);
@@ -221,7 +239,7 @@ function renderPart(it, k, root) {
     h += `<div class="match">${p.rows.map((r, i) => { const has = cur[i] !== undefined, cls = checked && has ? (cur[i] === i ? "is-ok" : "is-bad") : ""; return `<button type="button" class="mrow ${cls}" data-mi="${i}" aria-pressed="${sel === i}"><span class="me" aria-hidden="true">${r.e}</span><span class="mn">${r.txt}</span><span class="mv ${has ? "has" : ""}">${has ? p.rows[cur[i]].v : "?"}</span>${cls ? `<span class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button>`; }).join("")}</div>
       <p class="lead">${sel >= 0 ? `${p.ask || "Choisis l'étiquette de"} : <b>${p.rows[sel].txt}</b>` : "Touche une ligne pour changer son étiquette."}</p><div class="chips">${ord.filter(j => !used.includes(j)).map(j => `<button type="button" class="chipb" data-mj="${j}">${p.rows[j].v}</button>`).join("")}</div>`;
   }
-  if (p.t === "rows") h += `<div class="rows">${p.rows.map((row, i) => { const cur = (v || {})[i]; return `<div class="rowq"><span class="rt">${row.txt}</span><div class="seg" role="group" aria-label="${esc(row.txt)}">${(row.o || p.choices).map((c, j) => { const cls = checked && cur === j ? (j === row.a ? "is-ok" : "is-bad") : ""; return `<button type="button" class="${cls}" aria-pressed="${cur === j}" data-i="${i}" data-j="${j}">${cls === "is-ok" ? "✓ " : cls === "is-bad" ? "✗ " : ""}${c}</button>`; }).join("")}</div></div>`; }).join("")}</div>`;
+  if (p.t === "rows") h += `<div class="rows">${p.rows.map((row, i) => { const cur = (v || {})[i], lst = row.o || p.choices, ro = row.o ? qord(id + "#" + k + "#" + i, lst.length) : lst.map((_, j) => j); return `<div class="rowq"><span class="rt">${row.txt}</span><div class="seg" role="group" aria-label="${esc(row.txt)}">${ro.map(j => { const c = lst[j]; const cls = checked && cur === j ? (j === row.a ? "is-ok" : "is-bad") : ""; return `<button type="button" class="${cls}" aria-pressed="${cur === j}" data-i="${i}" data-j="${j}">${cls === "is-ok" ? "✓ " : cls === "is-bad" ? "✗ " : ""}${c}</button>`; }).join("")}</div></div>`; }).join("")}</div>`;
   if (p.t === "order") {
     const ord = order(id + k, p.keys.length), chosen = v || [];
     h += `<div class="order-list pics">${ord.map(j => { const pos = chosen.indexOf(j); const cls = checked && pos >= 0 ? (pos === j ? "is-ok" : "is-bad") : ""; return `<button type="button" class="order-item ${cls}" data-j="${j}" ${pos >= 0 ? `data-pos="${pos + 1}"` : ""} aria-label="${esc(p.alts[j])}${pos >= 0 ? ", placée en position " + (pos + 1) : ""}"><span class="n">${pos >= 0 ? pos + 1 : ""}</span><span class="th">${thumb(TAUREF[p.keys[j]])}</span>${cls ? `<span class="tag" style="margin-left:auto;font-weight:800">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button>`; }).join("")}</div><div class="row"><button type="button" class="btn ghost" data-clear>Effacer l'ordre</button><span class="lead">Touche une image placée pour la retirer.</span></div>`;
@@ -234,6 +252,21 @@ function renderPart(it, k, root) {
     const chosen = v || [], ord = order(id + k, p.items.length), solved = checked && r && r.ok;
     h += `<div class="loopd"><span class="lhead" aria-hidden="true">▶</span><div class="lslot fixed"><span class="n">1</span><span>${p.start}</span></div>${p.items.map((_, i) => { const j = chosen[i], cls = checked && j !== undefined ? (j === i ? "is-ok" : "is-bad") : ""; return `<div class="larr" aria-hidden="true">↓</div><button type="button" class="lslot ${j !== undefined ? "filled" : ""} ${cls}" data-slot="${i}" ${j === undefined ? "disabled" : ""} aria-label="Case ${i + 2} : ${j !== undefined ? esc(p.items[j]) + ". Toucher pour retirer." : "vide"}"><span class="n">${i + 2}</span><span>${j !== undefined ? p.items[j] : `<span class="muted">…</span>`}</span>${cls ? `<span class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button>`; }).join("")}<p class="lret">↺ ${solved ? p.back + " : retour à la case 1." : "puis retour à la case 1 : la boucle est bouclée."}</p></div>
       <div class="bank">${ord.filter(j => !chosen.includes(j)).map(j => `<button type="button" class="order-item" data-j="${j}"><span class="n">+</span><span>${p.items[j]}</span></button>`).join("")}</div><p class="lead">Touche une étiquette pour la placer dans la première case libre. Touche une case remplie pour la vider.</p>`;
+  }
+  if (p.t === "chain") {
+    const n = p.slots.length, all = p.items.concat(p.extra || []), cur = v || [], ord = qord(id + "#" + k, all.length), used = cur.filter(x => x !== undefined && x !== null);
+    h += `<ol class="chain">${p.slots.map((sl, i) => { const j = cur[i], has = j !== undefined && j !== null, cls = checked && has ? (j === i ? "is-ok" : "is-bad") : "", nm = GK[sl] || sl; return `<li class="crow"><span class="ck">${nm}</span><button type="button" class="cslot ${has ? "filled" : ""} ${cls}" data-cs="${i}" ${has ? "" : "disabled"} aria-label="${esc(nm)} : ${has ? esc(all[j]) + ". Toucher pour retirer." : "case vide"}"><span>${has ? all[j] : `<span class="muted">…</span>`}</span>${cls ? `<span class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button></li>`; }).join("")}</ol>
+      <div class="bank cbank">${ord.filter(j => !used.includes(j)).map(j => `<button type="button" class="order-item" data-cj="${j}"><span class="n">+</span><span>${all[j]}</span></button>`).join("")}</div><p class="lead">Touche une étiquette : elle va dans la première case libre. Touche une case remplie pour la vider.${all.length > n ? " Attention : certaines étiquettes sont des pièges." : ""}</p>`;
+  }
+  if (p.t === "place") {
+    const cur = v || {}, tol = p.tol || 10, ev = p.ev; let sel = box._sel; if (sel === undefined || sel === null || sel < 0 || sel >= ev.length) { sel = ev.findIndex((e, i) => cur[i] === undefined); if (sel < 0) sel = 0; }
+    box._sel = sel; if (typeof box._t !== "number") box._t = p.start === undefined ? Math.round((p.max + p.min) / 2 / (p.step || 5)) * (p.step || 5) : p.start;
+    const mark = i => { if (!checked || cur[i] === undefined) return ""; return Math.abs(cur[i] - ev[i].t) <= tol ? "is-ok" : "is-bad"; };
+    const why = i => { const d = cur[i] - ev[i].t; return Math.abs(d) <= tol ? "✓ Juste" : d > 0 ? "✗ trop ancien" : "✗ trop récent"; };
+    h += `<div class="pcards" role="group" aria-label="Cartes à placer">${ev.map((e, i) => `<button type="button" class="pcard ${mark(i)}" data-pc="${i}" aria-pressed="${sel === i}"><span aria-hidden="true">${e.ic}</span> ${e.nm}<span class="pv">${cur[i] !== undefined ? ` · placée à −${cur[i]} ${p.unit || "Ma"}` : " · à placer"}${mark(i) ? ` · ${why(i)}` : ""}</span></button>`).join("")}</div>
+      <div class="field"><label>Curseur : il y a… <input type="range" min="0" max="${p.max - p.min}" step="${p.step || 5}" data-pt aria-label="Date sur la frise"></label></div>
+      <div class="row"><button type="button" class="btn ghost" data-pst="-1">◀ Plus ancien</button><button type="button" class="btn ghost" data-pst="1">Plus récent ▶</button><button type="button" class="btn" data-put>📌 Placer ici</button></div>
+      <p class="readout" data-pr aria-live="polite"></p><div class="figbox" data-pf></div>`;
   }
   if (p.t === "task") h += `<p class="task ${okc}" data-task>${p.done().msg}</p>`;
   if (p.t === "phase") h += `<div class="phg">${p.rows.map((row, i) => { const cur = (v || {})[i], has = cur !== undefined, L = has && (cur & 2), R = has && (cur & 1), cls = checked && has ? (cur === row.a ? "is-ok" : "is-bad") : ""; return `<div class="phr ${cls}" role="group" aria-label="${esc(row.txt)}"><p class="pht">${row.txt}</p><div class="moon ${has ? "" : "unset"}"><button type="button" class="mh l" data-i="${i}" data-b="2" aria-pressed="${!!L}" aria-label="${esc(row.txt)} : moitié gauche, ${L ? "éclairée" : "sombre"}"></button><button type="button" class="mh r" data-i="${i}" data-b="1" aria-pressed="${!!R}" aria-label="${esc(row.txt)} : moitié droite, ${R ? "éclairée" : "sombre"}"></button></div><p class="phd">${has ? PH_TXT[cur] : "Pas encore dessinée"}</p><button type="button" class="btn ghost phz" data-i="${i}" data-b="0" aria-pressed="${has && cur === 0}">🌑 Rien d'éclairé</button>${cls ? `<p class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</p>` : ""}</div>`; }).join("")}</div><p class="lead">Touche une moitié pour l'éclairer ou l'assombrir.</p>`;
@@ -261,6 +294,29 @@ function renderPart(it, k, root) {
   if (p.t === "phase") $$("[data-b]", box).forEach(b => b.onclick = () => { const cur = Object.assign({}, st.v[k] || {}), i = +b.dataset.i, bit = +b.dataset.b; cur[i] = bit ? ((cur[i] || 0) ^ bit) : 0; setV(cur, true); refocus(`[data-i="${i}"][data-b="${bit}"]`); });
   if (p.t === "rows") $$(".seg button", box).forEach(b => b.onclick = () => { const cur = Object.assign({}, st.v[k] || {}); cur[+b.dataset.i] = +b.dataset.j; setV(cur, true); refocus(`[data-i="${b.dataset.i}"][data-j="${b.dataset.j}"]`); });
   if (p.t === "order") { $$(".order-item", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); const j = +b.dataset.j; const i = cur.indexOf(j); if (i >= 0) cur.splice(i, 1); else cur.push(j); setV(cur, true); refocus(`[data-j="${j}"]`); }); box.querySelector("[data-clear]").onclick = () => setV([], true); }
+  if (p.t === "chain") {
+    $$("[data-cj]", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); const i = p.slots.findIndex((s, q) => cur[q] === undefined || cur[q] === null); if (i < 0) return; cur[i] = +b.dataset.cj; setV(cur, true); if (box.querySelector("[data-cj]")) refocus("[data-cj]"); else refocus(`[data-cs="${i}"]`); });
+    $$("[data-cs]", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); cur[+b.dataset.cs] = null; setV(cur, true); refocus("[data-cj]"); });
+  }
+  if (p.t === "place") {
+    const ev = p.ev, stp = p.step || 5, span = p.max - p.min, tol = p.tol || 10, inp = box.querySelector("[data-pt]");
+    const fig = liveSVG(box.querySelector("[data-pf]"), (W, F) => {
+      const cur = st.v[k] || {}, tk = Math.max(20, F * 0.95), Lm = F * 1.2, w = W - 2 * Lm, Xp = val => Lm + (p.max - val) / span * w, yb = F * 5.2, H = yb + F * 2.8, chk = !!st.checked;
+      let g = `<rect x="0" y="0" width="${W}" height="${H.toFixed(1)}" rx="10" style="fill:#f4efe2"/>`;
+      (p.eras || []).forEach(e => { const x0 = Xp(Math.min(e.a, p.max)), x1 = Xp(Math.max(e.b, p.min)); g += `<rect x="${x0.toFixed(1)}" y="${(yb - F * 0.7).toFixed(1)}" width="${(x1 - x0).toFixed(1)}" height="${(F * 0.7).toFixed(1)}" style="fill:${e.c}"/>`; });
+      g += `<line x1="${Lm.toFixed(1)}" y1="${yb.toFixed(1)}" x2="${(Lm + w).toFixed(1)}" y2="${yb.toFixed(1)}" style="stroke:#102a33;stroke-width:2"/>`;
+      (W < F * 24 ? [p.max, Math.round((p.max + p.min) / 2), p.min] : (p.ticks || [p.max, p.min])).forEach(t => { const x = Xp(t); g += `<line x1="${x.toFixed(1)}" y1="${(yb - 5).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(yb + 5).toFixed(1)}" style="stroke:#102a33;stroke-width:1.5"/><text x="${x.toFixed(1)}" y="${(yb + F * 1.3).toFixed(1)}" text-anchor="${t === p.max ? "start" : t === p.min ? "end" : "middle"}" style="fill:#102a33;font-size:${tk.toFixed(1)}px">${t ? "−" + t + " " + (p.unit || "Ma") : "auj."}</text>`; });
+      ev.forEach((e, i) => { if (cur[i] === undefined) return; const x = Xp(cur[i]), y = F * (1.4 + (i % 3) * 1.2), good = Math.abs(cur[i] - e.t) <= tol, col = chk ? (good ? "#1f6f4a" : "#c0392b") : "#5b4a8a"; g += `<line x1="${x.toFixed(1)}" y1="${(y + F * 0.3).toFixed(1)}" x2="${x.toFixed(1)}" y2="${yb.toFixed(1)}" style="stroke:${col};stroke-width:2;stroke-dasharray:4 3"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" style="font-size:${(F * 1.15).toFixed(1)}px">${e.ic}</text>`; });
+      const xt = Xp(box._t); g += `<line x1="${xt.toFixed(1)}" y1="${(F * 0.3).toFixed(1)}" x2="${xt.toFixed(1)}" y2="${(yb + 8).toFixed(1)}" style="stroke:#c0392b;stroke-width:2.5"/>`;
+      return `<svg viewBox="0 0 ${W} ${H.toFixed(1)}" width="${W}" height="${H.toFixed(1)}" role="img" aria-label="Frise de −${p.max} ${p.unit || "Ma"} à aujourd'hui. Curseur : il y a ${box._t} ${p.unit || "Ma"}. ${ev.filter((e, i) => cur[i] !== undefined).map(e => e.nm).join(", ") || "Aucune carte placée"}.">${g}</svg>`;
+    });
+    const upd = () => { inp.value = p.max - box._t; const e = ev[box._sel]; box.querySelector("[data-pr]").innerHTML = nb(`Carte choisie : <b>${e.ic} ${e.nm}</b> · curseur : il y a <b>${box._t ? box._t + " millions d'années" : "0 an (aujourd'hui)"}</b>.`); fig.draw(); };
+    inp.oninput = () => { box._t = p.max - +inp.value; upd(); };
+    $$("[data-pst]", box).forEach(b => b.onclick = () => { box._t = Math.max(p.min, Math.min(p.max, box._t - +b.dataset.pst * stp)); upd(); });
+    $$("[data-pc]", box).forEach(b => b.onclick = () => { box._sel = +b.dataset.pc; renderPart(it, k, root); refocus(`[data-pc="${b.dataset.pc}"]`); });
+    box.querySelector("[data-put]").onclick = () => { const cur = Object.assign({}, st.v[k] || {}); cur[box._sel] = box._t; const nx = p.ev.findIndex((e, i) => cur[i] === undefined); if (nx >= 0) box._sel = nx; setV(cur, true); refocus("[data-put]"); };
+    upd();
+  }
   if (p.t === "shot") box.querySelector("[data-shot]").onclick = () => { setV(CELL.tau, true); refocus("[data-shot]"); };
   if (p.t === "loop") {
     $$(".bank [data-j]", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); cur.push(+b.dataset.j); setV(cur, true); refocus(".bank [data-j]") || refocus(`[data-slot="${cur.length - 1}"]`); });

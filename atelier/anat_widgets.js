@@ -2,7 +2,7 @@
    Widgets : détours hérités (nerf laryngé autour de la crosse aortique chez le poisson, l'humain et la girafe ; descente des testicules et
    canal déférent accroché à l'uretère), développement embryonnaire et téton masculin, dérive ou sélection des dents de sagesse (populations
    simulées), compromis sélectif du bassin (modèle qualitatif bipédie / accouchement). */
-Store.key = "tes-th3-anat-v1";
+Store.key = "tes-th3-anat-labs-v1"; // Moreira Labs : clé distincte du site svt (même origine github.io), pour ne pas mélanger les progressions
 const WID = {}, LIVE = {};
 const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
 const xst = () => S.x;

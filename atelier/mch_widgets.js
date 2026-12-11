@@ -1,5 +1,5 @@
 /* ===== 5e EIST · Mission 7 · Nourrir les marsonautes · Activité 4 · Le cycle de vie de la mouche : animations et TP virtuels ===== */
-Store.key = "eist5-cycle-mouche-v1";
+Store.key = "eist5-cycle-mouche-labs-v1"; // Moreira Labs : clé distincte du site svt (même origine github.io), pour ne pas mélanger les progressions
 const WID = {}, LIVE = {};
 const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
 const xst = () => S.x;
@@ -57,7 +57,7 @@ const PL = [["A", "pupa", "≈ 7 mm", "Petit tonnelet brun et dur. Il ne bouge p
   ["D", "larva", "jusqu'à 12 mm", "Ver blanc et mou, sans pattes, sans ailes et sans yeux visibles. Il rampe dans la nourriture et mange sans arrêt."]];
 WID.planche = el => {
   const X = xst(); X.lp = X.lp || {}; let cur = -1;
-  el.innerHTML = `<p class="lead">${nb("Quatre « photographies » prises dans l'élevage de mouches de la base. Touche 🔍 sous chaque image pour l'observer à la loupe.")}</p>
+  el.innerHTML = `<p class="lead">${nb("Quatre dessins de l'élevage de mouches de la base. Touche 🔍 sous chaque dessin pour l'observer à la loupe.")}</p>
     <div class="cards4">${PL.map((p, i) => `<div class="c5"><p class="c5h"><b class="pin">${p[0]}</b> Image ${p[0]}</p><div class="figbox" data-c="${i}"></div><p class="c5t">Taille réelle : ${nb(p[2])}</p><button type="button" class="btn ghost" data-lp="${i}">🔍 Loupe</button></div>`).join("")}</div>
     <div class="loupe" aria-live="polite"></div><p class="cap">⚠ Les dessins ne sont pas à la même échelle.</p>`;
   PL.forEach((p, i) => liveSVG($(`[data-c="${i}"]`, el), (W, F) => { const H = Math.min(W * 0.7, F * 7), L = Math.min(W * 0.62, H * 1.25);

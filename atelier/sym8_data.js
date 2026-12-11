@@ -5,8 +5,8 @@ const PROBLEM = "Comment deux espèces différentes peuvent-elles vivre et évol
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "symbioses-coevolution", short: "Symbioses et co-évolution", last: "d1", lastG: "p4", lastK: 0, dur: "environ 45 minutes",
   kicker: "Chapitre 3 · Diversité et évolution des êtres vivants · Activité 8 · Entraînement", title: "Vivre ensemble pour réussir",
-  intro: "Sur les murs, les troncs et les rochers nus, on trouve souvent des taches vertes, grises ou orangées : des lichens. Ils poussent là où presque rien d'autre ne pousse. Quel est leur secret ? Tu vas découvrir des associations entre espèces très différentes, et t'entraîner à lire une expérience et à construire un schéma fonctionnel.",
-  lab: "Le problème à résoudre", goal: "Objectif : montrer, à partir d'expériences, que deux espèces associées s'apportent des bénéfices, le représenter par un schéma fonctionnel, puis comprendre ce qu'est une co-évolution.",
+  intro: "Sur les rochers nus, on voit souvent des taches vertes, grises ou orangées : des lichens. Ils poussent là où presque rien ne pousse. Quel est leur secret ? Tu vas t'entraîner à lire une expérience et à construire un schéma fonctionnel.",
+  lab: "Le problème à résoudre", goal: "Objectif : montrer par des expériences que deux espèces associées s'apportent des bénéfices. Le représenter par un schéma fonctionnel. Comprendre la co-évolution.",
   fact: "Certains lichens vivent plus de 4 000 ans ! Ils grandissent parfois de moins d'un millimètre par an.",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
   txt: "ACTIVITÉ 8 (ENTRAÎNEMENT) · SYMBIOSES ET CO-ÉVOLUTION\n3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants",
@@ -21,18 +21,26 @@ const DOCL = { title: "Document · Le lichen", html: `<p>${nb("Un lichen est for
 const DOCN = { title: "Document · Les nodosités des légumineuses", html: `<p>${nb("Le trèfle, le pois ou le soja sont des légumineuses. Sur leurs racines se forment parfois de petites boules, les nodosités, où vivent des bactéries (Rhizobium). Ces bactéries savent utiliser l'azote de l'air pour fabriquer de la matière azotée, indispensable à la croissance des plantes. Les plantes, elles, fournissent des sucres aux bactéries.")}</p>` };
 const DOCO = { title: "Document · L'orchidée de Darwin", html: `<p>${nb("En 1862, Darwin reçoit une orchidée de Madagascar dont le nectar se trouve au fond d'un éperon de 30 cm. Il prédit qu'il existe un papillon à trompe assez longue pour l'atteindre et la polliniser. Ce papillon de nuit, à trompe d'environ 30 cm, a été découvert en 1903, après la mort de Darwin.")}</p>` };
 
-const BIL = ["Une <u>symbiose</u> est une association entre deux espèces différentes, <u>bénéfique pour les deux</u>.",
-  "Le <u>lichen</u> associe une <u>algue</u> et un <u>champignon</u> : l'algue fabrique des <u>sucres</u> par photosynthèse et en fournit au champignon ; le champignon apporte à l'algue de l'<u>eau et des sels minéraux</u> et la protège du dessèchement. Ensemble, ils vivent là où aucun ne survit seul.",
-  "Chez les légumineuses, des bactéries des <u>nodosités</u> fournissent de la matière azotée à la plante, qui leur fournit des sucres : la plante pousse bien sans engrais azoté.",
-  "Une expérience se lit en comparant chaque lot à un <u>témoin</u>, où l'on ne change qu'un seul facteur.",
-  "Un <u>schéma fonctionnel</u> représente les partenaires (des cadres) et leurs échanges (des flèches légendées).",
-  "La <u>co-évolution</u> est l'évolution conjointe de deux espèces qui s'influencent mutuellement : exemple, l'orchidée à éperon de 30 cm et le papillon à trompe de 30 cm."];
+const BIL = ["Une <u>symbiose</u> est une association entre deux espèces, <u>bénéfique pour les deux</u>.",
+  "Dans le <u>lichen</u>, l'algue fournit des <u>sucres</u> au champignon, qui lui fournit de l'<u>eau et des sels minéraux</u>.",
+  "Comparées à un lot <u>témoin</u>, les expériences montrent que les bactéries des <u>nodosités</u> fournissent de la matière azotée au trèfle.",
+  "Un <u>schéma fonctionnel</u> montre les partenaires dans des cadres et leurs échanges par des flèches légendées.",
+  "La <u>co-évolution</u> est l'évolution conjointe de deux espèces qui s'influencent, comme l'orchidée et son papillon."];
 const bilanHTML = () => BIL.map(x => `<p>${nb(x)}</p>`).join("");
 
 const liTask = { t: "task", c: "mod", label: "Identifie au ×400 une cellule verte et un filament.", okMsg: "Les deux partenaires sont identifiés.", done: () => { const n = Object.keys(xst().lid || {}).length; return { ok: n >= 2, msg: `${n}/2 éléments identifiés.` }; } };
 const roTask = { t: "task", c: "mod", label: "Mène l'expérience jusqu'à la semaine 12.", okMsg: "Expérience terminée.", done: () => ({ ok: !!xst().roc, msg: xst().roc ? "Expérience terminée." : "Lance l'expérience et attends la semaine 12." }) };
 const noTask = { t: "task", c: "mod", label: "Mène la culture jusqu'au bout, puis déterre les racines.", okMsg: "Culture terminée et racines observées.", done: () => { const X = xst(); return { ok: !!(X.nod1 && X.nod2), msg: X.nod1 && X.nod2 ? "Fait." : !X.nod1 ? "Lance la culture et attends la semaine 8." : "Déterre maintenant les racines." }; } };
 const orTask = { t: "task", c: "mod", label: "Essaie une trompe courte (10 cm ou moins), puis une trompe d'au moins 29 cm.", okMsg: "Les deux trompes essayées.", done: () => { const X = xst(); return { ok: !!(X.os && X.ob), msg: X.os && X.ob ? "Fait." : "Essaie une trompe courte et une trompe longue." }; } };
+/* Moreira Labs : raisonnements à construire avec des étiquettes (version guidée) */
+const CH_NOD = { t: "chain", c: "rais", label: "Construis ta réponse argumentée : place une étiquette dans chaque case.", slots: ["vois", "sais", "deduis"],
+  items: ["Sans engrais, le lot 2 (avec bactéries) pèse 2,6 g contre 0,4 g pour le témoin ; lui seul a des nodosités.", "Les bactéries des nodosités utilisent l'azote de l'air pour fournir de la matière azotée à la plante.", "Les bactéries des nodosités permettent au trèfle de bien pousser sans engrais azoté."],
+  extra: ["Le lot 3 pousse bien : l'engrais azoté est donc indispensable au trèfle.", "Les bactéries des nodosités fabriquent des sucres pour la plante, à la lumière."],
+  no: { 0: "Le lot 2 pousse presque autant que le lot 3 sans aucun engrais : l'engrais n'est pas indispensable.", 1: "Les bactéries n'ont pas de chlorophylle : c'est la plante qui fabrique les sucres." } };
+const CH_ORC = { t: "chain", c: "rais", label: "Construis ta réponse argumentée : place une étiquette dans chaque case.", slots: ["vois", "sais", "deduis"],
+  items: ["L'éperon de l'orchidée et la trompe du papillon mesurent tous les deux environ 30 cm.", "Le papillon y trouve du nectar ; en échange, il transporte le pollen de l'orchidée.", "Les deux espèces ont évolué ensemble en s'influençant : c'est une co-évolution."],
+  extra: ["Le papillon a allongé sa trompe en faisant des efforts pour atteindre le nectar.", "L'éperon est long pour qu'aucun insecte ne puisse jamais atteindre le nectar."],
+  no: { 0: "Un effort au cours de la vie ne crée pas un caractère héréditaire.", 1: "Si aucun insecte n'atteignait le nectar, l'orchidée ne serait jamais pollinisée." } };
 const rowsRoc = { t: "rows", c: "lire", label: "D'après l'expérience, au bout de 12 semaines…", choices: ["Survit et s'étend", "Disparaît"],
   rows: [{ txt: "L'algue seule", a: 1 }, { txt: "Le champignon seul", a: 1 }, { txt: "Le lichen (algue + champignon)", a: 0 }] };
 const rowsSch = { t: "rows", c: "repr", label: "Construis le schéma fonctionnel du lichen : que transporte chaque flèche ?", choices: SCH_CH,
@@ -45,15 +53,15 @@ const GROUPS = [
     widget: { title: "Manipulation · Coupe de lichen au microscope", w: "lichen", sim: "Schéma simplifié" },
     parts: [liTask,
       { t: "choice", c: "lire", label: "Les cellules vertes, qui contiennent de la chlorophylle, sont…", o: ["des cellules d'algue", "des filaments de champignon", "des grains de sable"], a: 0 },
-      { t: "choice", c: "conn", label: "Grâce à la chlorophylle, l'algue peut…", o: ["fabriquer des sucres par photosynthèse, à la lumière", "absorber l'eau des rochers", "se déplacer"], a: 0 },
-      { t: "choice", c: "conn", label: "Un champignon, qui n'a pas de chlorophylle, …", o: ["ne peut pas fabriquer ses sucres : il doit les prendre ailleurs", "fabrique ses sucres comme une plante", "n'a besoin d'aucune nourriture"], a: 0 }],
+      { t: "choice", c: "conn", label: "Grâce à la chlorophylle, l'algue peut…", o: ["fabriquer des sucres par photosynthèse", "absorber l'eau et les sels minéraux du rocher", "vivre sans eau ni sels minéraux"], a: 0 },
+      { t: "choice", c: "conn", label: "Un champignon, qui n'a pas de chlorophylle, …", o: ["doit prendre ses sucres ailleurs", "fabrique ses sucres comme une plante", "n'a besoin d'aucune matière organique"], a: 0 }],
     hints: ["Passe au ×400 et touche une boule verte, puis un filament beige.", "La chlorophylle sert à la photosynthèse (5e et 4e).", "Algue · photosynthèse · le champignon doit prendre ses sucres ailleurs."],
     corr: "Le lichen associe des cellules d'algue verte (avec chlorophylle) et des filaments de champignon (sans chlorophylle). L'algue fabrique des sucres par photosynthèse ; le champignon ne peut pas en fabriquer et doit les trouver ailleurs." },
   { id: "a2", lvl: "mid", title: "L'expérience du rocher nu",
     pre: { label: "Avant de lancer : sur un rocher nu, au soleil, qui survivra ?", o: ["L'algue seule", "Le champignon seul", "Le lichen seulement", "Les trois"], a: 2 },
     widget: { title: "Expérience · Trois rochers nus pendant 12 semaines", w: "rocher", sim: "Valeurs simulées" },
     parts: [roTask, rowsRoc,
-      { t: "choice", c: "rais", label: "On en déduit que…", o: ["l'algue et le champignon ont besoin l'un de l'autre pour vivre sur un rocher nu : chacun en tire un bénéfice", "l'algue n'a pas besoin du champignon", "le champignon vit aux dépens de l'algue, qui en souffre"], a: 0 },
+      { t: "choice", c: "rais", label: "On en déduit que…", o: ["sur un rocher nu, algue et champignon ont besoin l'un de l'autre : chacun en profite", "sur un rocher nu, l'algue vit très bien seule : le champignon ne lui sert à rien", "le champignon vit aux dépens de l'algue, qui en souffre et finit par mourir"], a: 0 },
       { t: "choice", c: "conn", label: "Une association entre deux espèces, bénéfique pour les deux, s'appelle…", o: ["une symbiose", "un parasitisme", "une prédation"], a: 0 }],
     hints: ["Lis le tableau sous les rochers à la semaine 12.", "L'algue seule se dessèche ; le champignon seul n'a pas de sucres.", "Algue : disparaît · champignon : disparaît · lichen : s'étend → besoin l'un de l'autre → symbiose."],
     corr: "À 12 semaines, l'algue seule (0 %) et le champignon seul (0 %) ont disparu, alors que le lichen s'est étendu (38 %). Associés, ils vivent là où aucun ne survit seul : chacun tire un bénéfice de l'autre. C'est une symbiose." }] },
@@ -63,11 +71,12 @@ const GROUPS = [
   { id: "b1", lvl: "mid", title: "Trois lots de trèfles", docs: [DOCN],
     widget: { title: "Expérience · Culture de trèfles en sol pauvre", w: "nodos", sim: "Valeurs simulées" },
     parts: [noTask,
-      { t: "choice", c: "rais", label: "Quel lot est le témoin ?", o: ["Le lot 1 : sans bactéries ni engrais, c'est le point de comparaison", "Le lot 2", "Le lot 3"], a: 0 },
-      { t: "choice", c: "lire", label: "Sans engrais, quel lot pousse le mieux ?", o: ["Le lot 2, avec bactéries (2,6 g contre 0,4 g)", "Le lot 1", "Aucun : sans engrais, aucun trèfle ne pousse"], a: 0 },
+      { t: "choice", c: "rais", label: "Quel lot est le témoin ?", o: ["Le lot 1 : sans bactéries ni engrais", "Le lot 2 : avec bactéries, sans engrais", "Le lot 3 : avec engrais, sans bactéries"], a: 0 },
+      { t: "choice", c: "lire", label: "Sans engrais, quel lot pousse le mieux ?", o: ["Le lot 2, avec bactéries (2,6 g contre 0,4 g)", "Le lot 1, le témoin, car rien ne le perturbe", "Aucun : sans engrais, aucun trèfle ne pousse"], a: 0 },
       { t: "choice", c: "lire", label: "Sur quelles racines trouve-t-on des nodosités ?", o: ["Seulement celles du lot 2", "Celles des trois lots", "Seulement celles du lot 3"], a: 0 },
-      { t: "choice", c: "rais", label: "Le lot 3 (engrais azoté) pousse presque autant que le lot 2. On en déduit que les bactéries apportent surtout à la plante…", o: ["de la matière azotée", "de la lumière", "de l'eau"], a: 0 }],
-    hints: ["Compare chaque lot au lot 1 : qu'est-ce qui change, un seul facteur à la fois ?", "Lis le graphique des masses et regarde les racines.", "Lot 1 : témoin · lot 2 : 2,6 g · nodosités en lot 2 seulement · matière azotée."],
+      { t: "choice", c: "rais", label: "Le lot 3 (engrais azoté) pousse presque autant que le lot 2. Que fournissent surtout les bactéries à la plante ?", o: ["de la matière azotée", "des sucres tout prêts", "de l'eau en plus"], a: 0 },
+      CH_NOD],
+    hints: ["Compare chaque lot au lot 1 : qu'est-ce qui change, un seul facteur à la fois ?", "Lis le graphique des masses et regarde les racines.", "Lot 1 : témoin · lot 2 : 2,6 g · nodosités en lot 2 seulement · matière azotée · je vois les masses et les nodosités → je sais ce que font les bactéries → j'en déduis : pas besoin d'engrais."],
     corr: "Le lot 1 est le témoin. Sans engrais, le lot 2 (avec bactéries) pèse 2,6 g contre 0,4 g pour le témoin : les bactéries des nodosités (présentes seulement en B) fournissent la matière azotée. Le lot 3 (engrais) donne presque le même résultat : ce que les bactéries apportent, c'est de la matière azotée." }] },
 
 { id: "p3", n: 3, icon: "🔁", tab: "Schéma et co-évolution", title: "Schéma fonctionnel et co-évolution", sub: "Environ 12 minutes.",
@@ -75,16 +84,17 @@ const GROUPS = [
   { id: "c1", lvl: "mid", title: "Le schéma fonctionnel du lichen", docs: [DOCL],
     live: "schema", liveTitle: "Mon schéma fonctionnel (il se construit avec tes réponses)",
     parts: [rowsSch,
-      { t: "choice", c: "repr", label: "Dans un schéma fonctionnel, une flèche légendée représente…", o: ["un échange entre les partenaires (ce qui passe de l'un à l'autre)", "un lien de parenté", "une durée"], a: 0 }],
+      { t: "choice", c: "repr", label: "Dans un schéma fonctionnel, une flèche légendée représente…", o: ["un échange : ce qui passe d'un partenaire à l'autre", "un lien de parenté entre les deux partenaires", "l'ordre dans lequel les êtres vivants sont apparus"], a: 0 }],
     hints: ["Qui fabrique des sucres ? Qui puise l'eau et les sels minéraux ?", "L'algue fait la photosynthèse ; le champignon a des filaments qui absorbent.", "Algue → champignon : sucres · champignon → algue : eau et sels minéraux · une flèche = un échange."],
     corr: "L'algue fournit au champignon des sucres (matière organique) ; le champignon fournit à l'algue de l'eau et des sels minéraux. Dans un schéma fonctionnel, chaque partenaire est dans un cadre et chaque flèche légendée représente un échange." },
   { id: "c2", lvl: "hard", title: "L'orchidée et le papillon", docs: [DOCO],
     widget: { title: "Animation · Une trompe pour un éperon", w: "orchid", sim: "Schéma simplifié" },
     parts: [orTask,
-      { t: "choice", c: "lire", label: "Avec une trompe courte, le papillon…", o: ["n'atteint pas le nectar et n'emporte pas de pollen", "atteint quand même le nectar", "pollinise la fleur"], a: 0 },
+      { t: "choice", c: "lire", label: "Avec une trompe courte, le papillon…", o: ["n'atteint pas le nectar et n'emporte pas de pollen", "atteint le nectar en enfonçant sa tête dans l'éperon", "boit le nectar et pollinise quand même la fleur"], a: 0 },
       { t: "rows", c: "rais", label: "Qui y gagne quoi ?", choices: ["L'orchidée", "Le papillon"], rows: [{ txt: "Obtient du nectar (nourriture)", a: 1 }, { txt: "Voit son pollen transporté vers une autre fleur (reproduction)", a: 0 }] },
-      { t: "choice", c: "conn", label: "Une longue trompe et un long éperon qui se correspondent sont un exemple de…", o: ["co-évolution : les deux espèces ont évolué ensemble en s'influençant mutuellement", "hasard sans lien entre les deux espèces", "Lamarck : le papillon a allongé sa trompe par l'effort"], a: 0, no: { 2: "Souviens-toi de l'activité 1 : un effort ne crée pas un caractère héréditaire." } }],
-    hints: ["Fais glisser le curseur de 5 cm à 30 cm et lis la phrase.", "Le papillon cherche à manger ; la fleur cherche à être pollinisée.", "Pas de nectar · nectar : papillon ; pollen transporté : orchidée · co-évolution."],
+      { t: "choice", c: "conn", label: "Une longue trompe et un long éperon qui se correspondent sont un exemple de…", o: ["co-évolution : les deux espèces ont évolué en s'influençant", "hasard : les deux longueurs coïncident, sans aucun lien", "Lamarck : le papillon a allongé sa trompe par l'effort"], a: 0, no: { 2: "Souviens-toi de l'activité 1 : un effort ne crée pas un caractère héréditaire." } },
+      CH_ORC],
+    hints: ["Fais glisser le curseur de 5 cm à 30 cm et lis la phrase.", "Le papillon cherche à manger ; la fleur cherche à être pollinisée.", "Pas de nectar · nectar : papillon ; pollen transporté : orchidée · co-évolution · je vois 30 cm et 30 cm → je sais : nectar contre pollen → j'en déduis : co-évolution."],
     corr: "Une trompe courte ne permet pas d'atteindre le nectar : la fleur n'est pas pollinisée. Le papillon obtient de la nourriture et l'orchidée est pollinisée. L'éperon de 30 cm et la trompe de 30 cm se correspondent : les deux espèces ont évolué ensemble en s'influençant mutuellement, c'est une co-évolution." }] },
 
 { id: "p4", n: 4, icon: "✍", tab: "Bilan", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 6 minutes.",
@@ -97,9 +107,9 @@ const GROUPS = [
 ];
 const RAPPEL = { id: "r0", lvl: "easy", title: "Échauffement : souviens-toi de la photosynthèse",
   parts: [
-    { t: "choice", c: "conn", label: "Grâce à la lumière, une plante verte fabrique…", o: ["des sucres (matière organique)", "des sels minéraux", "de l'eau"], a: 0 },
-    { t: "choice", c: "conn", label: "Pour cela, elle utilise…", o: ["de l'eau, du dioxyde de carbone et la lumière, grâce à sa chlorophylle", "uniquement du sucre", "de l'oxygène et de l'obscurité"], a: 0 },
-    { t: "choice", c: "conn", label: "Par ses racines, la plante prélève dans le sol…", o: ["de l'eau et des sels minéraux", "des sucres", "de la lumière"], a: 0 }],
+    { t: "choice", c: "conn", label: "Grâce à la lumière, une plante verte fabrique…", o: ["des sucres (matière organique)", "des sels minéraux (matière minérale)", "de l'eau et du dioxyde de carbone"], a: 0 },
+    { t: "choice", c: "conn", label: "Pour cela, elle utilise…", o: ["de l'eau, du dioxyde de carbone et la lumière", "du sucre et du dioxygène puisés dans le sol", "du dioxygène et des sels minéraux, sans lumière"], a: 0 },
+    { t: "choice", c: "conn", label: "Par ses racines, la plante prélève dans le sol…", o: ["de l'eau et des sels minéraux", "des sucres tout prêts et de l'eau", "de la matière organique pour grandir"], a: 0 }],
   hints: ["Pense aux feuilles vertes, au soleil.", "Chlorophylle, eau, CO₂, lumière.", "Sucres · eau, CO₂, lumière · eau et sels minéraux."],
   corr: "À la lumière, grâce à sa chlorophylle, une plante verte fabrique des sucres à partir d'eau et de dioxyde de carbone. Par ses racines, elle prélève de l'eau et des sels minéraux." };
 

@@ -4,10 +4,10 @@
    ce sont des questions des DS « évolution » 2024 et 2025. */
 const PROBLEM = "Comment la diversité des êtres vivants a-t-elle changé au cours de l'histoire de la Terre ?";
 const gap = `<span class="gap">………</span>`;
-const HOME = { slug: "histoire-de-la-vie", short: "L'histoire de la vie sur Terre", last: "c1", lastG: "p3", lastK: 0, dur: "environ 35 minutes",
+const HOME = { slug: "histoire-de-la-vie", short: "L'histoire de la vie sur Terre", last: "c1", lastG: "p3", lastK: 0, dur: "environ 40 minutes",
   kicker: "Chapitre 3 · Diversité et évolution des êtres vivants · Activité 7", title: "Un voyage de 600 millions d'années",
-  intro: "L'arbre du vivant (activité 6) montre que tous les êtres vivants sont apparentés. Mais quand les grands groupes sont-ils apparus, et que sont-ils devenus ? Voyage dans le temps sur la frise, puis suis l'histoire d'un groupe disparu : les ammonites.",
-  lab: "Le problème à résoudre", goal: "Objectif : situer sur une frise l'apparition des grands groupes d'êtres vivants, puis décrire l'évolution d'un groupe à partir d'un graphique.",
+  intro: "L'arbre du vivant (activité 6) montre que tous les êtres vivants sont apparentés. Mais quand les grands groupes sont-ils apparus ? Voyage sur la frise. Puis suis l'histoire d'un groupe disparu : les ammonites.",
+  lab: "Le problème à résoudre", goal: "Objectif : situer sur une frise l'apparition des grands groupes. Puis décrire l'évolution d'un groupe à partir d'un graphique.",
   fact: "Certaines ammonites atteignaient près de 2 mètres de diamètre ! Leurs fossiles sont si fréquents et si caractéristiques de chaque époque qu'ils servent aux géologues à dater les roches.",
   parts: "Les trois parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
   txt: "ACTIVITÉ 7 · L'HISTOIRE DE LA VIE SUR TERRE\n3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants",
@@ -21,10 +21,10 @@ const HOME = { slug: "histoire-de-la-vie", short: "L'histoire de la vie sur Terr
 const DOC4 = { title: "Doc 4 · L'évolution au sein du groupe marin des ammonites", html: `<p>${nb("Les ammonites sont des mollusques connus uniquement à l'état de fossiles. Les différentes espèces d'ammonites se distinguent par l'ornementation de leur coquille. Après son apparition, un groupe peut se diversifier au cours du temps, puis régresser, voire disparaître.")}</p>` };
 
 const BIL = ["L'histoire de la vie se lit sur une frise graduée en <u>millions d'années (Ma)</u>.",
-  "Il y a environ <u>530 Ma</u>, lors de l'<u>explosion cambrienne</u>, de nombreux organismes apparaissent rapidement.",
-  "Les premiers vertébrés (−500 Ma) vivaient dans l'<u>eau</u> ; les végétaux (−430 Ma), puis les animaux vertébrés (−375 Ma) ont ensuite colonisé la <u>terre ferme</u>.",
-  "Premiers mammifères : −230 Ma ; premières plantes à fleurs : −140 Ma ; premiers hominidés : −8 Ma.",
-  "Au cours du temps, de <u>nouveaux groupes</u> apparaissent. Un groupe peut se <u>diversifier</u>, puis régresser, voire <u>disparaître</u> : les ammonites, apparues vers −450 Ma, ont compté jusqu'à environ 400 groupes, puis ont disparu. On ne les connaît plus qu'à l'état de <u>fossiles</u>."];
+  "Vers <u>−530 Ma</u>, lors de l'<u>explosion cambrienne</u>, de nombreux organismes apparaissent rapidement.",
+  "Les premiers vertébrés vivaient dans l'<u>eau</u> ; les végétaux, puis les animaux ont colonisé la <u>terre ferme</u>.",
+  "Au cours du temps, de <u>nouveaux groupes</u> apparaissent peu à peu.",
+  "Un groupe peut se <u>diversifier</u>, régresser, puis <u>disparaître</u> : les ammonites ne sont plus connues qu'à l'état de <u>fossiles</u>."];
 const bilanHTML = () => BIL.map(x => `<p>${nb(x)}</p>`).join("");
 
 const frTask = { t: "task", c: "mod", label: "Voyage sur la frise jusqu'à aujourd'hui.", okMsg: "Voyage terminé : les huit événements sont découverts.", done: () => ({ ok: !!xst().vend, msg: xst().vend ? "Voyage terminé." : "Avance jusqu'à aujourd'hui." }) };
@@ -35,32 +35,39 @@ const rowsDates = { t: "rows", c: "lire", label: "D'après la frise, quand chaqu
 const rowsVF = { t: "rows", c: "rais", label: "D'après la frise : vrai ou faux ?", choices: ["Vrai", "Faux"],
   rows: [{ txt: "Tous les groupes actuels existaient déjà il y a 600 Ma.", a: 1 }, { txt: "Les vertébrés sont d'abord apparus dans l'eau, puis ont colonisé la terre ferme.", a: 0 }, { txt: "Les plantes à fleurs existaient avant les premiers vertébrés.", a: 1 }, { txt: "Les hominidés sont apparus très récemment à l'échelle de l'histoire de la vie.", a: 0 }] };
 
+/* Moreira Labs : l'élève place lui-même les événements sur la frise (type « place » du moteur) */
+const PLACE = { t: "place", c: "lire", label: "Replace chaque carte sur la frise, sans regarder la liste des dates. Choisis une carte, déplace le curseur, puis touche « Placer ici ».", min: 0, max: 600, step: 5, tol: 15, ticks: [600, 500, 400, 300, 200, 100, 0], eras: ERAS,
+  ev: ["vert", "vege", "anit", "mamm", "angi", "homi"].map(k => { const e = EK(k); return { ic: e.ic, nm: e.nm, t: e.t }; }) };
 const GROUPS = [
-{ id: "p1", n: 1, icon: "⏳", tab: "La frise", title: "Voyage sur la frise", sub: "Doc 3 · environ 12 minutes.",
+{ id: "p1", n: 1, icon: "⏳", tab: "La frise", title: "Voyage sur la frise", sub: "Doc 3 · environ 18 minutes.",
   items: [
   { id: "a1", lvl: "easy", title: "Quand sont-ils apparus ?",
     widget: { title: "Manipulation · La frise de l'histoire de la vie (doc 3)", w: "frise" },
     parts: [frTask, rowsDates,
-      { t: "choice", c: "lire", label: "Qui a colonisé la terre ferme en premier ?", o: ["Les végétaux (−430 Ma)", "Les animaux vertébrés (−375 Ma)", "Les mammifères (−230 Ma)"], a: 0 },
+      { t: "choice", c: "lire", label: "Qui a colonisé la terre ferme en premier ?", o: ["Les végétaux", "Les animaux vertébrés", "Les mammifères"], a: 0 },
       { t: "choice", c: "calc", label: "Combien de temps sépare les premiers mammifères des premiers hominidés ?", o: ["Environ 220 millions d'années", "Environ 8 millions d'années", "Environ 240 millions d'années"], a: 0, no: { 2: "Calcule 230 − 8." } }],
     hints: ["Avance le curseur : la liste sous la frise donne la date de chaque événement.", "−430 Ma est plus ancien que −375 Ma. Pour une durée, soustrais les deux dates.", "−500, −430, −230, −140, −8 Ma · les végétaux · 230 − 8 = 222 Ma, environ 220 Ma."],
     corr: "Premiers vertébrés −500 Ma, premiers végétaux terrestres −430 Ma, premiers mammifères −230 Ma, premières plantes à fleurs −140 Ma, premiers hominidés −8 Ma. Les végétaux ont colonisé la terre ferme avant les animaux vertébrés. Entre les premiers mammifères et les premiers hominidés : 230 − 8 = 222 Ma, environ 220 Ma." },
   { id: "a2", lvl: "mid", title: "Ce que raconte la frise",
     widget: { title: "Manipulation · La frise de l'histoire de la vie (doc 3)", w: "frise" },
     parts: [rowsVF,
-      { t: "choice", c: "rais", label: "Au cours de l'histoire de la vie…", o: ["de nouveaux groupes d'êtres vivants apparaissent peu à peu", "tous les groupes sont apparus en même temps", "aucun nouveau groupe n'apparaît depuis 500 Ma"], a: 0 }],
+      { t: "choice", c: "rais", label: "Au cours de l'histoire de la vie…", o: ["de nouveaux groupes apparaissent peu à peu", "tous les groupes sont apparus en même temps", "plus aucun groupe n'apparaît depuis 500 Ma"], a: 0 }],
     hints: ["Repars de −600 Ma et regarde l'ordre d'apparition des événements.", "Où vivaient les premiers vertébrés ? Les plantes à fleurs sont apparues à −140 Ma.", "Faux, vrai, faux, vrai · de nouveaux groupes apparaissent peu à peu."],
-    corr: "Les groupes sont apparus peu à peu : les vertébrés d'abord dans l'eau (−500 Ma), puis sur la terre ferme (−375 Ma) ; les plantes à fleurs bien après les premiers vertébrés (−140 Ma) ; les hominidés très récemment (−8 Ma)." }] },
+    corr: "Les groupes sont apparus peu à peu : les vertébrés d'abord dans l'eau (−500 Ma), puis sur la terre ferme (−375 Ma) ; les plantes à fleurs bien après les premiers vertébrés (−140 Ma) ; les hominidés très récemment (−8 Ma)." },
+  { id: "a3", lvl: "hard", title: "Défi · Reconstruis la frise",
+    parts: [PLACE],
+    hints: ["Commence par ce dont tu es sûr : les premiers vertébrés vivaient dans l'eau ; les hominidés sont très récents.", "Ordre : vertébrés → végétaux terrestres → animaux terrestres → mammifères → plantes à fleurs → hominidés. Les trois premiers apparaissent pendant l'ère primaire.", "−500 · −430 · −375 · −230 · −140 · −8 Ma (une marge de 15 Ma est acceptée)."],
+    corr: "Premiers vertébrés vers −500 Ma, premiers végétaux terrestres vers −430 Ma, premiers animaux vertébrés terrestres vers −375 Ma, premiers mammifères vers −230 Ma, premières plantes à fleurs vers −140 Ma, premiers hominidés vers −8 Ma. Les groupes apparaissent les uns après les autres : d'abord dans l'eau, puis sur la terre ferme." }] },
 
 { id: "p2", n: 2, icon: "🐚", tab: "Ammonites", title: "L'histoire d'un groupe : les ammonites", sub: "Doc 4 · environ 12 minutes.",
   items: [
   { id: "b1", lvl: "mid", title: "Comment a évolué le groupe des ammonites ?", docs: [DOC4],
     widget: { title: "Manipulation · Nombre de groupes d'ammonites au cours du temps (doc 4)", w: "ammo", sim: "Valeurs approximatives" },
     parts: [amTask,
-      { t: "choice", c: "lire", label: "Vers quelle date le nombre de groupes d'ammonites est-il le plus élevé ?", o: ["Vers −180 Ma, avec environ 400 groupes", "Vers −450 Ma, avec environ 400 groupes", "Aujourd'hui"], a: 0 },
+      { t: "choice", c: "lire", label: "Vers quelle date le nombre de groupes d'ammonites est-il le plus élevé ?", o: ["Vers −180 Ma, avec environ 400 groupes", "Vers −450 Ma, avec environ 400 groupes", "Aujourd'hui, avec environ 400 groupes"], a: 0 },
       { t: "rows", c: "lire", label: "Remets les étapes de l'histoire des ammonites dans l'ordre : que se passe-t-il à chaque période ?", choices: ["Apparition", "Diversification (le nombre de groupes augmente)", "Régression (le nombre diminue)", "Disparition"],
         rows: [{ txt: "Vers −450 / −400 Ma", a: 0 }, { txt: "De −240 à −180 Ma", a: 1 }, { txt: "De −160 à −70 Ma", a: 2 }, { txt: "Vers −65 Ma", a: 3 }] },
-      { t: "choice", c: "conn", label: "Aujourd'hui, on connaît les ammonites…", o: ["uniquement à l'état de fossiles", "dans tous les océans", "dans les rivières"], a: 0 }],
+      { t: "choice", c: "conn", label: "Aujourd'hui, on connaît les ammonites…", o: ["uniquement à l'état de fossiles : elles ont disparu", "vivantes, mais seulement dans les grands fonds", "vivantes, dans les mers chaudes actuelles"], a: 0 }],
     hints: ["Touche le graphique à plusieurs endroits et lis la valeur sous les boutons.", "Le maximum est le point le plus haut de la courbe.", "Vers −180 Ma, environ 400 groupes · apparition, diversification, régression, disparition · uniquement fossiles."],
     corr: "Les ammonites apparaissent vers −450 Ma ; le groupe se diversifie fortement jusqu'à environ 400 groupes vers −180 Ma, puis régresse et disparaît vers −65 Ma. On ne les connaît qu'à l'état de fossiles : un groupe peut se diversifier, régresser, puis disparaître." }] },
 
@@ -74,9 +81,9 @@ const GROUPS = [
 ];
 const RAPPEL = { id: "r0", lvl: "easy", title: "Échauffement : souviens-toi des activités 5 et 6",
   parts: [
-    { t: "choice", c: "conn", label: "Dans l'arbre du vivant, toutes les espèces actuelles et fossiles sont…", o: ["apparentées", "sans lien entre elles", "apparues en même temps"], a: 0 },
-    { t: "choice", c: "conn", label: "Un fossile, c'est…", o: ["un reste ou une trace d'un être vivant ancien, conservé dans une roche", "un être vivant actuel très âgé", "une roche en forme d'animal, sans lien avec le vivant"], a: 0 },
-    { t: "choice", c: "conn", label: "« −150 Ma » signifie…", o: ["il y a 150 millions d'années", "il y a 150 000 ans", "dans 150 millions d'années"], a: 0 }],
+    { t: "choice", c: "conn", label: "Dans l'arbre du vivant, toutes les espèces actuelles et fossiles sont…", o: ["apparentées : elles partagent des ancêtres communs", "sans lien entre elles : chacune est apparue seule", "apparues toutes en même temps, au début de la vie"], a: 0 },
+    { t: "choice", c: "conn", label: "Un fossile, c'est…", o: ["le reste ou la trace d'un être vivant ancien, dans une roche", "une roche qui a pris la forme d'un animal par hasard", "un animal actuel changé en pierre en quelques années"], a: 0 },
+    { t: "choice", c: "conn", label: "« −150 Ma » signifie…", o: ["il y a 150 millions d'années", "il y a 150 000 ans environ", "dans 150 millions d'années"], a: 0 }],
   hints: ["Pense à l'arbre de l'activité 6.", "Anchiornis, dans l'activité 5, est connu par un fossile.", "Apparentées · reste conservé dans une roche · il y a 150 millions d'années."],
   corr: "Toutes les espèces actuelles et fossiles sont apparentées. Un fossile est un reste ou une trace d'un être vivant ancien conservé dans une roche. Ma signifie million d'années : −150 Ma, c'est il y a 150 millions d'années." };
 

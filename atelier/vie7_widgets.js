@@ -1,7 +1,7 @@
 /* ===== 3e SVT · Chapitre 3 · Activité 7 · L'histoire de la vie sur Terre : frise à parcourir, ammonites =====
    D'après la fiche « Activité 7 » du professeur (doc 3 : frise ; doc 4 : évolution des ammonites).
    Version sans le contenu des DS « évolution » : ni premiers êtres vivants, ni stromatolithes, ni cyanobactéries, ni crises biologiques. */
-Store.key = "svt3-evo-act7-v1";
+Store.key = "svt3-evo-act7-labs-v1"; // Moreira Labs : clé distincte du site svt (même origine github.io), pour ne pas mélanger les progressions
 const WID = {}, LIVE = {};
 const xst = () => { if (!S.x || typeof S.x !== "object") S.x = {}; return S.x; };
 const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };

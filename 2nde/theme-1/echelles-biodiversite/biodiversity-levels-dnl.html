@@ -413,6 +413,71 @@ table.gloss td{vertical-align:middle}
 .cando li{display:flex;gap:.55rem;align-items:flex-start}
 .cando .bx{flex:0 0 auto;width:1.15rem;height:1.15rem;border:2px solid var(--key);border-radius:4px;margin-top:.2rem}
 
+/* ===== Moreira Labs · retouches communes aux activités retravaillées =====
+   Lisibilité (aucun texte sous 20 px à la taille par défaut), barre d'onglets entièrement visible, bouton Commencer. */
+/* Bouton Commencer / Reprendre, visible dès le premier écran de l'accueil */
+.startbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn.big{min-height:56px;padding:0 1.3rem;font-size:max(20px,1.05rem)}
+/* Barre d'onglets : sur tablette et ordinateur, les onglets passent à la ligne au lieu de glisser sous la pastille de version */
+@media (min-width:561px){.tabsw{flex-wrap:nowrap;align-items:flex-start}.tabsl{flex:1 1 0;flex-wrap:wrap;overflow-x:visible}#tabx{flex:none;padding-top:.45rem}}
+/* Sur téléphone, la barre défile : fondu sur le bord quand d'autres onglets sont cachés */
+@media (max-width:560px){.tabsl.more-r{-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}
+  .tabsl.more-l{-webkit-mask-image:linear-gradient(to left,#000 78%,transparent);mask-image:linear-gradient(to left,#000 78%,transparent)}
+  .tabsl.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 78%,transparent);mask-image:linear-gradient(to right,transparent,#000 18%,#000 78%,transparent)}}
+/* Textes jamais sous 20 px */
+footer[data-signature]{font-size:20px!important}
+
+/* Moreira Labs : tailles de texte relevées à 20 px minimum */
+sub,sup{font-size:max(20px,.72em)}
+.eyebrow{font-size:max(20px,0.9rem)}
+.band .sub{font-size:max(20px,.9rem)}
+.tbtn{font-size:max(20px,0.9rem)}
+.tab{font-size:max(20px,0.9rem)}
+.tab .dot{font-size:max(20px,0.9rem)}
+.kicker{font-size:max(20px,0.9rem)}
+.card-btn .m{font-size:max(20px,0.9rem)}
+.chip{font-size:max(20px,0.9rem)}
+.box > .lab{font-size:max(20px,0.9rem)}
+.btn{font-size:max(20px,.9rem)}
+.opt{font-size:max(20px,.95rem)}
+.opt .k{font-size:max(20px,0.9rem)}
+.opt .tag{font-size:max(20px,0.9rem)}
+.seg button{font-size:max(20px,0.9rem)}
+.field label{font-size:max(20px,0.9rem)}
+.hint{font-size:max(20px,.92rem)}
+.doc > .dh{font-size:max(20px,0.9rem)}
+table.t{font-size:max(20px,0.9rem)}
+details.tbl > summary{font-size:max(20px,0.9rem)}
+.readout{font-size:max(20px,0.9rem)}
+.legend{font-size:max(20px,0.9rem)}
+.copyarea{font-size:max(20px,0.9rem)}
+.foot{font-size:max(20px,0.9rem)}
+.steps3 .s{font-size:max(20px,0.9rem)}
+.order-item{font-size:max(20px,.95rem)}
+.rowq .rt{font-size:max(20px,.95rem)}
+.pfb{font-size:max(20px,0.9rem)}
+.crit button{font-size:max(20px,.92rem)}
+.crit button .bx{font-size:max(20px,0.9rem)}
+.lvtabs button{font-size:max(20px,0.9rem)}
+.ctag{font-size:max(20px,.9rem)}
+.cap{font-size:max(20px,.9rem)}
+.stepper button{font-size:max(20px,.9rem)}
+.recop .lab{font-size:max(20px,.9rem)}
+.mrow{font-size:max(20px,.95rem)}
+.mrow .tag{font-size:max(20px,.9rem)}
+.chipb{font-size:max(20px,.95rem)}
+.lab3{font-size:max(20px,.9rem)}
+.task{font-size:max(20px,.92rem)}
+.nbh{font-size:max(20px,.95rem)}
+.sp{font-size:max(20px,.9rem)}
+.sens .sn{font-size:max(20px,.9rem)}
+.vchip{font-size:max(20px,.9rem)}
+.wc{font-size:max(20px,.9rem)}
+.grille li{font-size:max(20px,.92rem)}
+.grille .gk{font-size:max(20px,.9rem)}
+.red .rq{font-size:max(20px,.92rem)}
+.kwt{font-size:max(20px,.85rem)}
+
 </style>
 <script>
 /* Hébergement classique (GitHub Pages) : le bilan se télécharge comme un fichier .txt */
@@ -973,7 +1038,7 @@ const glossTable = pairs => `<div class="tablewrap"><table class="t gloss"><thea
 const canDo = list => `<div class="box key"><p class="lab">✔ Can I do it?</p><ul class="cando">${list.map(x => `<li><span class="bx" aria-hidden="true"></span>${x}</li>`).join("")}</ul></div>`;
 
 /* ===== 2nde SVT · Les échelles de la biodiversité : manipulations et animations ===== */
-Store.key = "svt2-biodiversity-levels-dnl-v1";
+Store.key = "svt2-biodiversity-levels-dnl-labs-v1";
 const WID = {}, LIVE = {};
 const lerp = (a, b, q) => a + (b - a) * Math.max(0, Math.min(1, q));
 const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
@@ -1616,8 +1681,17 @@ function go(v, noScroll) {
 }
 
 /* ---------- accueil ---------- */
+/* Moreira Labs : bouton Commencer / Reprendre visible dès le premier écran */
+function startBar() {
+  const r0 = IT()[RAPPEL.id], r0done = !!(r0 && r0.first), g = GROUPS.find(x => gScore(x).done < x.n), started = r0done || GROUPS.some(x => gScore(x).done);
+  let lab, act;
+  if (!r0done) { lab = started ? "▶ Resume: warm-up" : "▶ Start the activity"; act = "r0"; }
+  else if (g) { lab = (started ? "▶ Resume: part " : "▶ Start: part ") + g.n + " · " + g.tab; act = g.id; }
+  else { lab = "✓ Activity finished: see my report"; act = "bilan"; }
+  return `<div class="startbar"><button type="button" class="btn big" data-start="${act}">${lab}</button><button type="button" class="btn ghost" data-tovers>${LYC() ? "🎓" : "🧭"} ${VNAME()} · change</button></div>`;
+}
 function renderHome(m) {
-  m.innerHTML = `<section class="view">
+  m.innerHTML = `<section class="view">${startBar()}
     <div class="panel"><p class="kicker">${HOME.kicker}</p><h2 class="sec-title">${HOME.title}</h2>
       <p>${nb(HOME.intro)}</p>
       <div class="box info"><p class="lab">ℹ ${HOME.lab}</p><p><b>${nb(PROBLEM)}</b></p><p>${nb(HOME.goal)}</p></div>
@@ -1643,6 +1717,8 @@ function renderHome(m) {
   </section>`;
   $$("[data-go]", m).forEach(b => b.onclick = () => go(b.dataset.go));
   $$("[data-mode]", m).forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  $$("[data-start]", m).forEach(b => b.onclick = () => { const a = b.dataset.start; if (a === "r0") { const n = $("#item"); if (n) { n.scrollIntoView({ block: "start", behavior: "smooth" }); const f = $("button,input,textarea", n); if (f) f.focus({ preventScroll: true }); } return; } if (a !== "bilan") { const g = grp(a), i = g.items.findIndex(x => { const st = IT()[x.id]; return !(st && st.first); }); if (i >= 0) { S.step[a] = i; save(); } } go(a); });
+  $$("[data-tovers]", m).forEach(b => b.onclick = () => { const n = $("#vers"); if (n) { n.scrollIntoView({ block: "center", behavior: "smooth" }); const c = $("[aria-checked='true']", n); if (c) c.focus({ preventScroll: true }); } });
   renderItem(RAPPEL, $("#item"));
 }
 
@@ -1847,6 +1923,45 @@ function renderBilan(m) {
 Display.init(S, save);
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h && h !== S.view && VIEWS.includes(h)) go(h); });
 go(VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : (S.view || "accueil"), true);
+
+/* ===== Moreira Labs · lisibilité des schémas et barre d'onglets =====
+   (corrigé avant l'affichage : l'observateur s'exécute avant que le navigateur ne peigne l'image suivante, même pendant une animation)
+   1. Aucun texte de schéma SVG affiché sous 20 px : la taille est relevée à l'affichage, quelle que soit l'échelle du dessin.
+   2. Sur téléphone, la barre d'onglets signale par un fondu qu'elle défile, et l'onglet courant reste visible. */
+(function () {
+  "use strict";
+  const MIN = 20;
+  function fixText(t) {
+    try {
+      if (!t.textContent || !t.textContent.trim()) return;
+      const m = t.getScreenCTM && t.getScreenCTM(); if (!m) return;
+      const sc = Math.hypot(m.a, m.b); if (!sc || !isFinite(sc)) return;
+      const fs = parseFloat(getComputedStyle(t).fontSize); if (!fs) return;
+      if (fs * sc < MIN - 0.3) t.style.fontSize = (MIN / sc).toFixed(2) + "px";
+    } catch (e) {}
+  }
+  function fixSvg(svg) { if (!svg || !svg.isConnected || !svg.getClientRects().length) return; svg.querySelectorAll("text, tspan").forEach(fixText); }
+  const pending = new Set(); let raf = 0;
+  function flush() { raf = 0; pending.forEach(fixSvg); pending.clear(); }
+  function queue(svg) { pending.add(svg); if (!raf) raf = requestAnimationFrame(flush); }
+  function sweep() { document.querySelectorAll("svg").forEach(queue); }
+  function tabs() {
+    const l = document.getElementById("tabs"); if (!l) return;
+    const upd = () => { l.classList.toggle("more-r", l.scrollLeft + l.clientWidth < l.scrollWidth - 4); l.classList.toggle("more-l", l.scrollLeft > 4); };
+    l.addEventListener("scroll", upd, { passive: true }); upd();
+    new MutationObserver(() => { const c = l.querySelector("[aria-current]"); if (c && l.scrollWidth > l.clientWidth) { try { c.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {} } upd(); }).observe(l, { childList: true, subtree: true });
+    window.addEventListener("resize", upd);
+  }
+  function start() {
+    const mo = new MutationObserver(ms => { const set = new Set(); ms.forEach(m => { const n = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (!n) return; const s = n.closest ? n.closest("svg") : null; if (s) set.add(s); else if (n.querySelectorAll) n.querySelectorAll("svg").forEach(x => set.add(x)); }); set.forEach(fixSvg); });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    window.addEventListener("resize", sweep);
+    document.addEventListener("toggle", sweep, true);
+    document.addEventListener("click", () => setTimeout(sweep, 60), true);
+    sweep(); tabs();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
 
 </script>
 <footer data-signature style="text-align:center;font-size:.8rem;opacity:.75;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))">Mr Moreira · Vauban Luxembourg</footer>

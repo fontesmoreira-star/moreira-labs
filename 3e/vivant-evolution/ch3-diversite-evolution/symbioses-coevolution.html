@@ -396,11 +396,99 @@ h4{font-size:1rem}
 .part textarea.inp{min-height:9.5rem}
 @media (max-width:560px){.tabsw{flex-wrap:nowrap}#tabx{width:auto}.vchip .vl{display:none}.vchip{padding:0 .7rem;min-width:48px}}
 
+/* ===== Moreira Labs · nouveaux types de questions du moteur ===== */
+/* type « chain » : raisonnement à construire avec des étiquettes (je vois / je sais / j'en déduis) */
+.chain{list-style:none;padding:0;margin:.3rem 0;display:grid;gap:.5rem}
+.crow{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:.6rem;align-items:stretch}
+@media (max-width:640px){.crow{grid-template-columns:1fr;gap:.25rem}}
+.chain .ck{font-weight:800;color:var(--ink);display:flex;align-items:center;padding:.3rem .7rem;border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:8px;font-size:max(20px,1rem)}
+.cslot{display:flex;gap:.6rem;align-items:center;justify-content:space-between;text-align:left;min-height:56px;padding:.55rem .8rem;border-radius:12px;border:1.5px dashed var(--line);background:var(--surface);color:var(--ink);font-size:max(20px,1rem);width:100%}
+.cslot.filled{border-style:solid;border-color:var(--accent)}
+.cslot[disabled]{opacity:1;cursor:default}
+.cslot.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.cslot.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.cslot .tag{font-weight:800;flex:none}
+.cbank{display:grid;gap:.45rem;margin-top:.6rem}
+/* type « place » : cartes à placer sur une frise */
+.pcards{display:flex;flex-wrap:wrap;gap:.45rem}
+.pcard{min-height:52px;padding:.4rem .8rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:max(20px,.95rem);text-align:left}
+.pcard[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.pcard .pv{color:var(--muted)}
+.pcard.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.pcard.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+
+
 /* ---------- 3e SVT · Chapitre 3 · Activité 8 (entraînement) · Symbioses et co-évolution ---------- */
 .doc > .db > *{min-width:0}
 .scope{width:100%;max-width:30rem;margin:.5rem auto}
 svg.skel{width:100%;height:auto;display:block}
 .chartbox{display:grid;gap:.4rem;margin-top:.5rem}
+
+/* ===== Moreira Labs · retouches communes aux activités retravaillées =====
+   Lisibilité (aucun texte sous 20 px à la taille par défaut), barre d'onglets entièrement visible, bouton Commencer. */
+/* Bouton Commencer / Reprendre, visible dès le premier écran de l'accueil */
+.startbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn.big{min-height:56px;padding:0 1.3rem;font-size:max(20px,1.05rem)}
+/* Barre d'onglets : sur tablette et ordinateur, les onglets passent à la ligne au lieu de glisser sous la pastille de version */
+@media (min-width:561px){.tabsw{flex-wrap:nowrap;align-items:flex-start}.tabsl{flex:1 1 0;flex-wrap:wrap;overflow-x:visible}#tabx{flex:none;padding-top:.45rem}}
+/* Sur téléphone, la barre défile : fondu sur le bord quand d'autres onglets sont cachés */
+@media (max-width:560px){.tabsl.more-r{-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}
+  .tabsl.more-l{-webkit-mask-image:linear-gradient(to left,#000 78%,transparent);mask-image:linear-gradient(to left,#000 78%,transparent)}
+  .tabsl.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 78%,transparent);mask-image:linear-gradient(to right,transparent,#000 18%,#000 78%,transparent)}}
+/* Textes jamais sous 20 px */
+footer[data-signature]{font-size:20px!important}
+
+/* Moreira Labs : tailles de texte relevées à 20 px minimum */
+sub,sup{font-size:max(20px,.72em)}
+.eyebrow{font-size:max(20px,0.9rem)}
+.band .sub{font-size:max(20px,.9rem)}
+.tbtn{font-size:max(20px,0.9rem)}
+.tab{font-size:max(20px,0.9rem)}
+.tab .dot{font-size:max(20px,0.9rem)}
+.kicker{font-size:max(20px,0.9rem)}
+.card-btn .m{font-size:max(20px,0.9rem)}
+.chip{font-size:max(20px,0.9rem)}
+.box > .lab{font-size:max(20px,0.9rem)}
+.btn{font-size:max(20px,.9rem)}
+.opt{font-size:max(20px,.95rem)}
+.opt .k{font-size:max(20px,0.9rem)}
+.opt .tag{font-size:max(20px,0.9rem)}
+.seg button{font-size:max(20px,0.9rem)}
+.field label{font-size:max(20px,0.9rem)}
+.hint{font-size:max(20px,.92rem)}
+.doc > .dh{font-size:max(20px,0.9rem)}
+table.t{font-size:max(20px,0.9rem)}
+details.tbl > summary{font-size:max(20px,0.9rem)}
+.readout{font-size:max(20px,0.9rem)}
+.legend{font-size:max(20px,0.9rem)}
+.copyarea{font-size:max(20px,0.9rem)}
+.foot{font-size:max(20px,0.9rem)}
+.steps3 .s{font-size:max(20px,0.9rem)}
+.order-item{font-size:max(20px,.95rem)}
+.rowq .rt{font-size:max(20px,.95rem)}
+.pfb{font-size:max(20px,0.9rem)}
+.crit button{font-size:max(20px,.92rem)}
+.crit button .bx{font-size:max(20px,0.9rem)}
+.lvtabs button{font-size:max(20px,0.9rem)}
+.ctag{font-size:max(20px,.9rem)}
+.cap{font-size:max(20px,.9rem)}
+.stepper button{font-size:max(20px,.9rem)}
+.recop .lab{font-size:max(20px,.9rem)}
+.mrow{font-size:max(20px,.95rem)}
+.mrow .tag{font-size:max(20px,.9rem)}
+.chipb{font-size:max(20px,.95rem)}
+.lab3{font-size:max(20px,.9rem)}
+.task{font-size:max(20px,.92rem)}
+.phr .tag{font-size:max(20px,.9rem)}
+.phd{font-size:max(20px,.9rem)}
+.phz{font-size:max(20px,.9rem)}
+.phtab .pdt{font-size:max(20px,.85rem)}
+.phstrip figcaption{font-size:max(20px,.9rem)}
+.vchip{font-size:max(20px,.9rem)}
+.wc{font-size:max(20px,.9rem)}
+.grille li{font-size:max(20px,.92rem)}
+.grille .gk{font-size:max(20px,.9rem)}
+.red .rq{font-size:max(20px,.92rem)}
 
 </style>
 <script>
@@ -950,7 +1038,7 @@ function animCtl(el, dur, onP) {
    L'activité 8 du professeur (mycorhizes) est notée : cette app entraîne les mêmes compétences (extraire d'une expérience avec témoin,
    schéma fonctionnel des échanges, notion de co-évolution) sur d'autres associations : le lichen, les nodosités des légumineuses, l'orchidée de Darwin.
    Aucune question ni réponse de l'activité notée n'est reprise. Résultats d'expériences simulés, signalés ⚠. */
-Store.key = "svt3-evo-act8e-v1";
+Store.key = "svt3-evo-act8e-labs-v1"; // Moreira Labs : clé distincte du site svt (même origine github.io), pour ne pas mélanger les progressions
 const WID = {}, LIVE = {};
 const xst = () => { if (!S.x || typeof S.x !== "object") S.x = {}; return S.x; };
 const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
@@ -1081,8 +1169,8 @@ const PROBLEM = "Comment deux espèces différentes peuvent-elles vivre et évol
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "symbioses-coevolution", short: "Symbioses et co-évolution", last: "d1", lastG: "p4", lastK: 0, dur: "environ 45 minutes",
   kicker: "Chapitre 3 · Diversité et évolution des êtres vivants · Activité 8 · Entraînement", title: "Vivre ensemble pour réussir",
-  intro: "Sur les murs, les troncs et les rochers nus, on trouve souvent des taches vertes, grises ou orangées : des lichens. Ils poussent là où presque rien d'autre ne pousse. Quel est leur secret ? Tu vas découvrir des associations entre espèces très différentes, et t'entraîner à lire une expérience et à construire un schéma fonctionnel.",
-  lab: "Le problème à résoudre", goal: "Objectif : montrer, à partir d'expériences, que deux espèces associées s'apportent des bénéfices, le représenter par un schéma fonctionnel, puis comprendre ce qu'est une co-évolution.",
+  intro: "Sur les rochers nus, on voit souvent des taches vertes, grises ou orangées : des lichens. Ils poussent là où presque rien ne pousse. Quel est leur secret ? Tu vas t'entraîner à lire une expérience et à construire un schéma fonctionnel.",
+  lab: "Le problème à résoudre", goal: "Objectif : montrer par des expériences que deux espèces associées s'apportent des bénéfices. Le représenter par un schéma fonctionnel. Comprendre la co-évolution.",
   fact: "Certains lichens vivent plus de 4 000 ans ! Ils grandissent parfois de moins d'un millimètre par an.",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
   txt: "ACTIVITÉ 8 (ENTRAÎNEMENT) · SYMBIOSES ET CO-ÉVOLUTION\n3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants",
@@ -1097,18 +1185,26 @@ const DOCL = { title: "Document · Le lichen", html: `<p>${nb("Un lichen est for
 const DOCN = { title: "Document · Les nodosités des légumineuses", html: `<p>${nb("Le trèfle, le pois ou le soja sont des légumineuses. Sur leurs racines se forment parfois de petites boules, les nodosités, où vivent des bactéries (Rhizobium). Ces bactéries savent utiliser l'azote de l'air pour fabriquer de la matière azotée, indispensable à la croissance des plantes. Les plantes, elles, fournissent des sucres aux bactéries.")}</p>` };
 const DOCO = { title: "Document · L'orchidée de Darwin", html: `<p>${nb("En 1862, Darwin reçoit une orchidée de Madagascar dont le nectar se trouve au fond d'un éperon de 30 cm. Il prédit qu'il existe un papillon à trompe assez longue pour l'atteindre et la polliniser. Ce papillon de nuit, à trompe d'environ 30 cm, a été découvert en 1903, après la mort de Darwin.")}</p>` };
 
-const BIL = ["Une <u>symbiose</u> est une association entre deux espèces différentes, <u>bénéfique pour les deux</u>.",
-  "Le <u>lichen</u> associe une <u>algue</u> et un <u>champignon</u> : l'algue fabrique des <u>sucres</u> par photosynthèse et en fournit au champignon ; le champignon apporte à l'algue de l'<u>eau et des sels minéraux</u> et la protège du dessèchement. Ensemble, ils vivent là où aucun ne survit seul.",
-  "Chez les légumineuses, des bactéries des <u>nodosités</u> fournissent de la matière azotée à la plante, qui leur fournit des sucres : la plante pousse bien sans engrais azoté.",
-  "Une expérience se lit en comparant chaque lot à un <u>témoin</u>, où l'on ne change qu'un seul facteur.",
-  "Un <u>schéma fonctionnel</u> représente les partenaires (des cadres) et leurs échanges (des flèches légendées).",
-  "La <u>co-évolution</u> est l'évolution conjointe de deux espèces qui s'influencent mutuellement : exemple, l'orchidée à éperon de 30 cm et le papillon à trompe de 30 cm."];
+const BIL = ["Une <u>symbiose</u> est une association entre deux espèces, <u>bénéfique pour les deux</u>.",
+  "Dans le <u>lichen</u>, l'algue fournit des <u>sucres</u> au champignon, qui lui fournit de l'<u>eau et des sels minéraux</u>.",
+  "Comparées à un lot <u>témoin</u>, les expériences montrent que les bactéries des <u>nodosités</u> fournissent de la matière azotée au trèfle.",
+  "Un <u>schéma fonctionnel</u> montre les partenaires dans des cadres et leurs échanges par des flèches légendées.",
+  "La <u>co-évolution</u> est l'évolution conjointe de deux espèces qui s'influencent, comme l'orchidée et son papillon."];
 const bilanHTML = () => BIL.map(x => `<p>${nb(x)}</p>`).join("");
 
 const liTask = { t: "task", c: "mod", label: "Identifie au ×400 une cellule verte et un filament.", okMsg: "Les deux partenaires sont identifiés.", done: () => { const n = Object.keys(xst().lid || {}).length; return { ok: n >= 2, msg: `${n}/2 éléments identifiés.` }; } };
 const roTask = { t: "task", c: "mod", label: "Mène l'expérience jusqu'à la semaine 12.", okMsg: "Expérience terminée.", done: () => ({ ok: !!xst().roc, msg: xst().roc ? "Expérience terminée." : "Lance l'expérience et attends la semaine 12." }) };
 const noTask = { t: "task", c: "mod", label: "Mène la culture jusqu'au bout, puis déterre les racines.", okMsg: "Culture terminée et racines observées.", done: () => { const X = xst(); return { ok: !!(X.nod1 && X.nod2), msg: X.nod1 && X.nod2 ? "Fait." : !X.nod1 ? "Lance la culture et attends la semaine 8." : "Déterre maintenant les racines." }; } };
 const orTask = { t: "task", c: "mod", label: "Essaie une trompe courte (10 cm ou moins), puis une trompe d'au moins 29 cm.", okMsg: "Les deux trompes essayées.", done: () => { const X = xst(); return { ok: !!(X.os && X.ob), msg: X.os && X.ob ? "Fait." : "Essaie une trompe courte et une trompe longue." }; } };
+/* Moreira Labs : raisonnements à construire avec des étiquettes (version guidée) */
+const CH_NOD = { t: "chain", c: "rais", label: "Construis ta réponse argumentée : place une étiquette dans chaque case.", slots: ["vois", "sais", "deduis"],
+  items: ["Sans engrais, le lot 2 (avec bactéries) pèse 2,6 g contre 0,4 g pour le témoin ; lui seul a des nodosités.", "Les bactéries des nodosités utilisent l'azote de l'air pour fournir de la matière azotée à la plante.", "Les bactéries des nodosités permettent au trèfle de bien pousser sans engrais azoté."],
+  extra: ["Le lot 3 pousse bien : l'engrais azoté est donc indispensable au trèfle.", "Les bactéries des nodosités fabriquent des sucres pour la plante, à la lumière."],
+  no: { 0: "Le lot 2 pousse presque autant que le lot 3 sans aucun engrais : l'engrais n'est pas indispensable.", 1: "Les bactéries n'ont pas de chlorophylle : c'est la plante qui fabrique les sucres." } };
+const CH_ORC = { t: "chain", c: "rais", label: "Construis ta réponse argumentée : place une étiquette dans chaque case.", slots: ["vois", "sais", "deduis"],
+  items: ["L'éperon de l'orchidée et la trompe du papillon mesurent tous les deux environ 30 cm.", "Le papillon y trouve du nectar ; en échange, il transporte le pollen de l'orchidée.", "Les deux espèces ont évolué ensemble en s'influençant : c'est une co-évolution."],
+  extra: ["Le papillon a allongé sa trompe en faisant des efforts pour atteindre le nectar.", "L'éperon est long pour qu'aucun insecte ne puisse jamais atteindre le nectar."],
+  no: { 0: "Un effort au cours de la vie ne crée pas un caractère héréditaire.", 1: "Si aucun insecte n'atteignait le nectar, l'orchidée ne serait jamais pollinisée." } };
 const rowsRoc = { t: "rows", c: "lire", label: "D'après l'expérience, au bout de 12 semaines…", choices: ["Survit et s'étend", "Disparaît"],
   rows: [{ txt: "L'algue seule", a: 1 }, { txt: "Le champignon seul", a: 1 }, { txt: "Le lichen (algue + champignon)", a: 0 }] };
 const rowsSch = { t: "rows", c: "repr", label: "Construis le schéma fonctionnel du lichen : que transporte chaque flèche ?", choices: SCH_CH,
@@ -1121,15 +1217,15 @@ const GROUPS = [
     widget: { title: "Manipulation · Coupe de lichen au microscope", w: "lichen", sim: "Schéma simplifié" },
     parts: [liTask,
       { t: "choice", c: "lire", label: "Les cellules vertes, qui contiennent de la chlorophylle, sont…", o: ["des cellules d'algue", "des filaments de champignon", "des grains de sable"], a: 0 },
-      { t: "choice", c: "conn", label: "Grâce à la chlorophylle, l'algue peut…", o: ["fabriquer des sucres par photosynthèse, à la lumière", "absorber l'eau des rochers", "se déplacer"], a: 0 },
-      { t: "choice", c: "conn", label: "Un champignon, qui n'a pas de chlorophylle, …", o: ["ne peut pas fabriquer ses sucres : il doit les prendre ailleurs", "fabrique ses sucres comme une plante", "n'a besoin d'aucune nourriture"], a: 0 }],
+      { t: "choice", c: "conn", label: "Grâce à la chlorophylle, l'algue peut…", o: ["fabriquer des sucres par photosynthèse", "absorber l'eau et les sels minéraux du rocher", "vivre sans eau ni sels minéraux"], a: 0 },
+      { t: "choice", c: "conn", label: "Un champignon, qui n'a pas de chlorophylle, …", o: ["doit prendre ses sucres ailleurs", "fabrique ses sucres comme une plante", "n'a besoin d'aucune matière organique"], a: 0 }],
     hints: ["Passe au ×400 et touche une boule verte, puis un filament beige.", "La chlorophylle sert à la photosynthèse (5e et 4e).", "Algue · photosynthèse · le champignon doit prendre ses sucres ailleurs."],
     corr: "Le lichen associe des cellules d'algue verte (avec chlorophylle) et des filaments de champignon (sans chlorophylle). L'algue fabrique des sucres par photosynthèse ; le champignon ne peut pas en fabriquer et doit les trouver ailleurs." },
   { id: "a2", lvl: "mid", title: "L'expérience du rocher nu",
     pre: { label: "Avant de lancer : sur un rocher nu, au soleil, qui survivra ?", o: ["L'algue seule", "Le champignon seul", "Le lichen seulement", "Les trois"], a: 2 },
     widget: { title: "Expérience · Trois rochers nus pendant 12 semaines", w: "rocher", sim: "Valeurs simulées" },
     parts: [roTask, rowsRoc,
-      { t: "choice", c: "rais", label: "On en déduit que…", o: ["l'algue et le champignon ont besoin l'un de l'autre pour vivre sur un rocher nu : chacun en tire un bénéfice", "l'algue n'a pas besoin du champignon", "le champignon vit aux dépens de l'algue, qui en souffre"], a: 0 },
+      { t: "choice", c: "rais", label: "On en déduit que…", o: ["sur un rocher nu, algue et champignon ont besoin l'un de l'autre : chacun en profite", "sur un rocher nu, l'algue vit très bien seule : le champignon ne lui sert à rien", "le champignon vit aux dépens de l'algue, qui en souffre et finit par mourir"], a: 0 },
       { t: "choice", c: "conn", label: "Une association entre deux espèces, bénéfique pour les deux, s'appelle…", o: ["une symbiose", "un parasitisme", "une prédation"], a: 0 }],
     hints: ["Lis le tableau sous les rochers à la semaine 12.", "L'algue seule se dessèche ; le champignon seul n'a pas de sucres.", "Algue : disparaît · champignon : disparaît · lichen : s'étend → besoin l'un de l'autre → symbiose."],
     corr: "À 12 semaines, l'algue seule (0 %) et le champignon seul (0 %) ont disparu, alors que le lichen s'est étendu (38 %). Associés, ils vivent là où aucun ne survit seul : chacun tire un bénéfice de l'autre. C'est une symbiose." }] },
@@ -1139,11 +1235,12 @@ const GROUPS = [
   { id: "b1", lvl: "mid", title: "Trois lots de trèfles", docs: [DOCN],
     widget: { title: "Expérience · Culture de trèfles en sol pauvre", w: "nodos", sim: "Valeurs simulées" },
     parts: [noTask,
-      { t: "choice", c: "rais", label: "Quel lot est le témoin ?", o: ["Le lot 1 : sans bactéries ni engrais, c'est le point de comparaison", "Le lot 2", "Le lot 3"], a: 0 },
-      { t: "choice", c: "lire", label: "Sans engrais, quel lot pousse le mieux ?", o: ["Le lot 2, avec bactéries (2,6 g contre 0,4 g)", "Le lot 1", "Aucun : sans engrais, aucun trèfle ne pousse"], a: 0 },
+      { t: "choice", c: "rais", label: "Quel lot est le témoin ?", o: ["Le lot 1 : sans bactéries ni engrais", "Le lot 2 : avec bactéries, sans engrais", "Le lot 3 : avec engrais, sans bactéries"], a: 0 },
+      { t: "choice", c: "lire", label: "Sans engrais, quel lot pousse le mieux ?", o: ["Le lot 2, avec bactéries (2,6 g contre 0,4 g)", "Le lot 1, le témoin, car rien ne le perturbe", "Aucun : sans engrais, aucun trèfle ne pousse"], a: 0 },
       { t: "choice", c: "lire", label: "Sur quelles racines trouve-t-on des nodosités ?", o: ["Seulement celles du lot 2", "Celles des trois lots", "Seulement celles du lot 3"], a: 0 },
-      { t: "choice", c: "rais", label: "Le lot 3 (engrais azoté) pousse presque autant que le lot 2. On en déduit que les bactéries apportent surtout à la plante…", o: ["de la matière azotée", "de la lumière", "de l'eau"], a: 0 }],
-    hints: ["Compare chaque lot au lot 1 : qu'est-ce qui change, un seul facteur à la fois ?", "Lis le graphique des masses et regarde les racines.", "Lot 1 : témoin · lot 2 : 2,6 g · nodosités en lot 2 seulement · matière azotée."],
+      { t: "choice", c: "rais", label: "Le lot 3 (engrais azoté) pousse presque autant que le lot 2. Que fournissent surtout les bactéries à la plante ?", o: ["de la matière azotée", "des sucres tout prêts", "de l'eau en plus"], a: 0 },
+      CH_NOD],
+    hints: ["Compare chaque lot au lot 1 : qu'est-ce qui change, un seul facteur à la fois ?", "Lis le graphique des masses et regarde les racines.", "Lot 1 : témoin · lot 2 : 2,6 g · nodosités en lot 2 seulement · matière azotée · je vois les masses et les nodosités → je sais ce que font les bactéries → j'en déduis : pas besoin d'engrais."],
     corr: "Le lot 1 est le témoin. Sans engrais, le lot 2 (avec bactéries) pèse 2,6 g contre 0,4 g pour le témoin : les bactéries des nodosités (présentes seulement en B) fournissent la matière azotée. Le lot 3 (engrais) donne presque le même résultat : ce que les bactéries apportent, c'est de la matière azotée." }] },
 
 { id: "p3", n: 3, icon: "🔁", tab: "Schéma et co-évolution", title: "Schéma fonctionnel et co-évolution", sub: "Environ 12 minutes.",
@@ -1151,16 +1248,17 @@ const GROUPS = [
   { id: "c1", lvl: "mid", title: "Le schéma fonctionnel du lichen", docs: [DOCL],
     live: "schema", liveTitle: "Mon schéma fonctionnel (il se construit avec tes réponses)",
     parts: [rowsSch,
-      { t: "choice", c: "repr", label: "Dans un schéma fonctionnel, une flèche légendée représente…", o: ["un échange entre les partenaires (ce qui passe de l'un à l'autre)", "un lien de parenté", "une durée"], a: 0 }],
+      { t: "choice", c: "repr", label: "Dans un schéma fonctionnel, une flèche légendée représente…", o: ["un échange : ce qui passe d'un partenaire à l'autre", "un lien de parenté entre les deux partenaires", "l'ordre dans lequel les êtres vivants sont apparus"], a: 0 }],
     hints: ["Qui fabrique des sucres ? Qui puise l'eau et les sels minéraux ?", "L'algue fait la photosynthèse ; le champignon a des filaments qui absorbent.", "Algue → champignon : sucres · champignon → algue : eau et sels minéraux · une flèche = un échange."],
     corr: "L'algue fournit au champignon des sucres (matière organique) ; le champignon fournit à l'algue de l'eau et des sels minéraux. Dans un schéma fonctionnel, chaque partenaire est dans un cadre et chaque flèche légendée représente un échange." },
   { id: "c2", lvl: "hard", title: "L'orchidée et le papillon", docs: [DOCO],
     widget: { title: "Animation · Une trompe pour un éperon", w: "orchid", sim: "Schéma simplifié" },
     parts: [orTask,
-      { t: "choice", c: "lire", label: "Avec une trompe courte, le papillon…", o: ["n'atteint pas le nectar et n'emporte pas de pollen", "atteint quand même le nectar", "pollinise la fleur"], a: 0 },
+      { t: "choice", c: "lire", label: "Avec une trompe courte, le papillon…", o: ["n'atteint pas le nectar et n'emporte pas de pollen", "atteint le nectar en enfonçant sa tête dans l'éperon", "boit le nectar et pollinise quand même la fleur"], a: 0 },
       { t: "rows", c: "rais", label: "Qui y gagne quoi ?", choices: ["L'orchidée", "Le papillon"], rows: [{ txt: "Obtient du nectar (nourriture)", a: 1 }, { txt: "Voit son pollen transporté vers une autre fleur (reproduction)", a: 0 }] },
-      { t: "choice", c: "conn", label: "Une longue trompe et un long éperon qui se correspondent sont un exemple de…", o: ["co-évolution : les deux espèces ont évolué ensemble en s'influençant mutuellement", "hasard sans lien entre les deux espèces", "Lamarck : le papillon a allongé sa trompe par l'effort"], a: 0, no: { 2: "Souviens-toi de l'activité 1 : un effort ne crée pas un caractère héréditaire." } }],
-    hints: ["Fais glisser le curseur de 5 cm à 30 cm et lis la phrase.", "Le papillon cherche à manger ; la fleur cherche à être pollinisée.", "Pas de nectar · nectar : papillon ; pollen transporté : orchidée · co-évolution."],
+      { t: "choice", c: "conn", label: "Une longue trompe et un long éperon qui se correspondent sont un exemple de…", o: ["co-évolution : les deux espèces ont évolué en s'influençant", "hasard : les deux longueurs coïncident, sans aucun lien", "Lamarck : le papillon a allongé sa trompe par l'effort"], a: 0, no: { 2: "Souviens-toi de l'activité 1 : un effort ne crée pas un caractère héréditaire." } },
+      CH_ORC],
+    hints: ["Fais glisser le curseur de 5 cm à 30 cm et lis la phrase.", "Le papillon cherche à manger ; la fleur cherche à être pollinisée.", "Pas de nectar · nectar : papillon ; pollen transporté : orchidée · co-évolution · je vois 30 cm et 30 cm → je sais : nectar contre pollen → j'en déduis : co-évolution."],
     corr: "Une trompe courte ne permet pas d'atteindre le nectar : la fleur n'est pas pollinisée. Le papillon obtient de la nourriture et l'orchidée est pollinisée. L'éperon de 30 cm et la trompe de 30 cm se correspondent : les deux espèces ont évolué ensemble en s'influençant mutuellement, c'est une co-évolution." }] },
 
 { id: "p4", n: 4, icon: "✍", tab: "Bilan", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 6 minutes.",
@@ -1173,9 +1271,9 @@ const GROUPS = [
 ];
 const RAPPEL = { id: "r0", lvl: "easy", title: "Échauffement : souviens-toi de la photosynthèse",
   parts: [
-    { t: "choice", c: "conn", label: "Grâce à la lumière, une plante verte fabrique…", o: ["des sucres (matière organique)", "des sels minéraux", "de l'eau"], a: 0 },
-    { t: "choice", c: "conn", label: "Pour cela, elle utilise…", o: ["de l'eau, du dioxyde de carbone et la lumière, grâce à sa chlorophylle", "uniquement du sucre", "de l'oxygène et de l'obscurité"], a: 0 },
-    { t: "choice", c: "conn", label: "Par ses racines, la plante prélève dans le sol…", o: ["de l'eau et des sels minéraux", "des sucres", "de la lumière"], a: 0 }],
+    { t: "choice", c: "conn", label: "Grâce à la lumière, une plante verte fabrique…", o: ["des sucres (matière organique)", "des sels minéraux (matière minérale)", "de l'eau et du dioxyde de carbone"], a: 0 },
+    { t: "choice", c: "conn", label: "Pour cela, elle utilise…", o: ["de l'eau, du dioxyde de carbone et la lumière", "du sucre et du dioxygène puisés dans le sol", "du dioxygène et des sels minéraux, sans lumière"], a: 0 },
+    { t: "choice", c: "conn", label: "Par ses racines, la plante prélève dans le sol…", o: ["de l'eau et des sels minéraux", "des sucres tout prêts et de l'eau", "de la matière organique pour grandir"], a: 0 }],
   hints: ["Pense aux feuilles vertes, au soleil.", "Chlorophylle, eau, CO₂, lumière.", "Sucres · eau, CO₂, lumière · eau et sels minéraux."],
   corr: "À la lumière, grâce à sa chlorophylle, une plante verte fabrique des sucres à partir d'eau et de dioxyde de carbone. Par ses racines, elle prélève de l'eau et des sels minéraux." };
 
@@ -1242,6 +1340,8 @@ ITEMS.r0 = { it: RAPPEL, g: null, i: 0, label: "Accueil · " + RAPPEL.title };
 const DEF = { fs: 21, theme: null, proj: false, it: {}, itL: {}, mode: "g", view: "accueil", step: {}, x: {} };
 let S = Store.load(DEF);
 ["it", "itL", "step", "x"].forEach(k => { if (!S[k] || typeof S[k] !== "object") S[k] = {}; });
+/* Moreira Labs : graine propre à chaque élève (gardée avec sa progression) pour mélanger les propositions des QCM et les étiquettes */
+if (typeof S.qs !== "number" || !Number.isFinite(S.qs)) S.qs = (Math.random() * 1e9) | 0;
 /* ---------- deux versions dans le même fichier : guidée (g) ou exigeante (l) ---------- */
 { const q = new URLSearchParams(location.search).get("version"); if (q === HOME.vers.l.q || q === "lycee" || q === "experte") S.mode = "l"; else if (q === HOME.vers.g.q || q === "guidee") S.mode = "g"; else if (S.mode !== "l") S.mode = "g"; }
 const EXP = () => S.mode === "l";
@@ -1311,10 +1411,15 @@ function checkPart(p, val, self) {
     if (other) return { ok: false, msg: "✗ Faux. Ta photo montre " + NM[other[0]] + "." };
     return { ok: false, msg: val < 0.3 ? "✗ Trop tôt : les chromosomes ne sont pas encore bien visibles." : val > 0.8 ? "✗ Trop tard : la cellule est déjà en train de se couper en deux." : "✗ Presque : ta photo est prise entre deux étapes. Avance ou recule un peu." };
   }
+  if (p.t === "chain") { const n = p.slots.length, v = val || []; if (p.slots.some((s, i) => v[i] === undefined || v[i] === null)) return { ok: false, empty: true, msg: "Place une étiquette dans chaque case." }; const bad = p.slots.filter((s, i) => v[i] !== i).length; if (!bad) return { ok: true, msg: "✓ Raisonnement bien construit : chaque étiquette est à sa place." }; const trap = v.find(x => x >= n && p.no && p.no[x - n]); return { ok: false, msg: `✗ ${bad} case(s) à revoir (marquées ✗).` + (trap !== undefined ? " " + p.no[trap - n] : "") }; }
+  if (p.t === "place") { const v = val || {}; if (p.ev.some((e, i) => v[i] === undefined)) return { ok: false, empty: true, msg: "Place toutes les cartes sur la frise." }; const bad = p.ev.filter((e, i) => Math.abs(v[i] - e.t) > (p.tol || 10)).length; return bad ? { ok: false, msg: `✗ ${bad} carte(s) mal placée(s) (marquées ✗ dans la liste).` } : { ok: true, msg: "✓ Toutes les cartes sont bien placées." }; }
   if (p.t === "task") { const r = p.done(); return r.ok ? { ok: true, msg: "✓ " + p.okMsg } : { ok: false, empty: true, msg: "Termine d'abord la manipulation." }; }
   if (p.t === "loop") { const v = val || []; if (v.length < p.items.length) return { ok: false, empty: true, msg: "Place toutes les étiquettes." }; const bad = v.filter((x, i) => x !== i).length; return bad ? { ok: false, msg: `✗ ${bad} étiquette(s) mal placée(s) (marquées ✗).` } : { ok: true, msg: "✓ Boucle juste." }; }
   return { ok: true, msg: "" };
 }
+/* Moreira Labs : ordre mélangé stable (même élève, même ordre à chaque visite ; d'un élève à l'autre, ordre différent). L'identité est permise : la bonne réponse peut aussi être en A. */
+function qrng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function qord(key, n) { let h = 2166136261; for (const c of String(S.qs) + "|" + key) h = Math.imul(h ^ c.charCodeAt(0), 16777619); const rnd = qrng(h), r = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
 function order(key, n) { const base = Array.from({ length: n }, (_, i) => i); let h = 7; for (const c of key) h = (h * 31 + c.charCodeAt(0)) & 0x7fffffff; let r = shuffle(base, h); if (r.every((x, i) => x === i)) r = r.reverse(); return r; }
 
 /* ---------- documents ---------- */
@@ -1349,8 +1454,17 @@ function go(v, noScroll) {
 }
 
 /* ---------- accueil ---------- */
+/* Moreira Labs : bouton Commencer / Reprendre visible dès le premier écran */
+function startBar() {
+  const r0 = IT().r0, r0done = !!(r0 && r0.first), g = GROUPS.find(x => gScore(x).done < x.n), started = r0done || GROUPS.some(x => gScore(x).done);
+  let lab, act;
+  if (!r0done) { lab = started ? "▶ Reprendre : l'échauffement" : "▶ Commencer l'activité"; act = "r0"; }
+  else if (g) { lab = `▶ ${started ? "Reprendre" : "Commencer"} : partie ${g.n} · ${g.tab}`; act = g.id; }
+  else { lab = "✓ Activité terminée : voir mon bilan"; act = "bilan"; }
+  return `<div class="startbar"><button type="button" class="btn big" data-start="${act}">${lab}</button><button type="button" class="btn ghost" data-tovers>${VX().icon} ${VNAME()} · changer</button></div>`;
+}
 function renderHome(m) {
-  m.innerHTML = `<section class="view">
+  m.innerHTML = `<section class="view">${startBar()}
     <div class="panel"><p class="kicker">${HOME.kicker}</p><h2 class="sec-title">${HOME.title}</h2>
       <p>${nb(HOME.intro)}</p>
       <div class="box info"><p class="lab">ℹ ${HOME.lab}</p><p><b>${nb(PROBLEM)}</b></p><p>${nb(HOME.goal)}</p></div>
@@ -1375,6 +1489,8 @@ function renderHome(m) {
   </section>`;
   $$("[data-go]", m).forEach(b => b.onclick = () => go(b.dataset.go));
   $$("[data-mode]", m).forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  $$("[data-start]", m).forEach(b => b.onclick = () => { const a = b.dataset.start; if (a === "r0") { const n = $("#item"); if (n) { n.scrollIntoView({ block: "start", behavior: "smooth" }); const f = $("button,input,textarea", n); if (f) f.focus({ preventScroll: true }); } return; } if (a !== "bilan") { const g = grp(a), i = g.items.findIndex(x => { const st = IT()[x.id]; return !(st && st.first); }); if (i >= 0) { S.step[a] = i; save(); } } go(a); });
+  $$("[data-tovers]", m).forEach(b => b.onclick = () => { const n = $("#vers"); if (n) { n.scrollIntoView({ block: "center", behavior: "smooth" }); const c = $("[aria-checked='true']", n); if (c) c.focus({ preventScroll: true }); } });
   renderItem(RAPPEL, $("#item"));
 }
 
@@ -1444,7 +1560,7 @@ function renderPart(it, k, root) {
   const okc = r ? (r.ok ? "is-ok" : "is-bad") : "";
   if (p.t === "num") h += `<div class="row"><input id="${pid}" class="inp ${okc}" inputmode="decimal" autocomplete="off" aria-labelledby="${pid}-l" value="${esc(v || "")}"><span class="unit">${p.unit || ""}</span></div>`;
   if (p.t === "word") h += `<div class="row"><input id="${pid}" class="inp wide ${okc}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="${pid}-l" value="${esc(v || "")}" style="max-width:22rem"></div>`;
-  if (p.t === "choice") h += `<div class="opts" role="radiogroup" aria-labelledby="${pid}-l">${p.o.map((o, j) => { let cls = "", t = ""; if (checked && v === j) { cls = j === p.a ? "is-ok" : "is-bad"; t = j === p.a ? "✓ Juste" : "✗ Faux"; } return `<button type="button" class="opt ${cls}" role="radio" aria-checked="${v === j}" data-j="${j}"><span class="k">${"ABCD"[j]}</span><span>${o}</span>${t ? `<span class="tag">${t}</span>` : ""}</button>`; }).join("")}</div>`;
+  if (p.t === "choice") h += `<div class="opts" role="radiogroup" aria-labelledby="${pid}-l">${qord(id + "#" + k, p.o.length).map((j, pos) => { const o = p.o[j]; let cls = "", t = ""; if (checked && v === j) { cls = j === p.a ? "is-ok" : "is-bad"; t = j === p.a ? "✓ Juste" : "✗ Faux"; } return `<button type="button" class="opt ${cls}" role="radio" aria-checked="${v === j}" data-j="${j}"><span class="k">${"ABCD"[pos]}</span><span>${o}</span>${t ? `<span class="tag">${t}</span>` : ""}</button>`; }).join("")}</div>`;
   if (p.t === "multi") h += `<div class="opts" role="group" aria-labelledby="${pid}-l">${p.o.map((o, j) => { const on = (v || []).includes(j); return `<button type="button" class="opt" aria-pressed="${on}" aria-checked="${on}" data-j="${j}"><span class="k" style="border-radius:6px">${on ? "✓" : ""}</span><span>${o}</span></button>`; }).join("")}</div>`;
   if (p.t === "match") {
     const cur = v || {}, used = Object.values(cur), ord = order(id + k, p.rows.length); let sel = box._sel; if (sel === undefined || cur[sel] !== undefined) sel = p.rows.findIndex((r, i) => cur[i] === undefined);
@@ -1452,7 +1568,7 @@ function renderPart(it, k, root) {
     h += `<div class="match">${p.rows.map((r, i) => { const has = cur[i] !== undefined, cls = checked && has ? (cur[i] === i ? "is-ok" : "is-bad") : ""; return `<button type="button" class="mrow ${cls}" data-mi="${i}" aria-pressed="${sel === i}"><span class="me" aria-hidden="true">${r.e}</span><span class="mn">${r.txt}</span><span class="mv ${has ? "has" : ""}">${has ? p.rows[cur[i]].v : "?"}</span>${cls ? `<span class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button>`; }).join("")}</div>
       <p class="lead">${sel >= 0 ? `${p.ask || "Choisis l'étiquette de"} : <b>${p.rows[sel].txt}</b>` : "Touche une ligne pour changer son étiquette."}</p><div class="chips">${ord.filter(j => !used.includes(j)).map(j => `<button type="button" class="chipb" data-mj="${j}">${p.rows[j].v}</button>`).join("")}</div>`;
   }
-  if (p.t === "rows") h += `<div class="rows">${p.rows.map((row, i) => { const cur = (v || {})[i]; return `<div class="rowq"><span class="rt">${row.txt}</span><div class="seg" role="group" aria-label="${esc(row.txt)}">${(row.o || p.choices).map((c, j) => { const cls = checked && cur === j ? (j === row.a ? "is-ok" : "is-bad") : ""; return `<button type="button" class="${cls}" aria-pressed="${cur === j}" data-i="${i}" data-j="${j}">${cls === "is-ok" ? "✓ " : cls === "is-bad" ? "✗ " : ""}${c}</button>`; }).join("")}</div></div>`; }).join("")}</div>`;
+  if (p.t === "rows") h += `<div class="rows">${p.rows.map((row, i) => { const cur = (v || {})[i], lst = row.o || p.choices, ro = row.o ? qord(id + "#" + k + "#" + i, lst.length) : lst.map((_, j) => j); return `<div class="rowq"><span class="rt">${row.txt}</span><div class="seg" role="group" aria-label="${esc(row.txt)}">${ro.map(j => { const c = lst[j]; const cls = checked && cur === j ? (j === row.a ? "is-ok" : "is-bad") : ""; return `<button type="button" class="${cls}" aria-pressed="${cur === j}" data-i="${i}" data-j="${j}">${cls === "is-ok" ? "✓ " : cls === "is-bad" ? "✗ " : ""}${c}</button>`; }).join("")}</div></div>`; }).join("")}</div>`;
   if (p.t === "order") {
     const ord = order(id + k, p.keys.length), chosen = v || [];
     h += `<div class="order-list pics">${ord.map(j => { const pos = chosen.indexOf(j); const cls = checked && pos >= 0 ? (pos === j ? "is-ok" : "is-bad") : ""; return `<button type="button" class="order-item ${cls}" data-j="${j}" ${pos >= 0 ? `data-pos="${pos + 1}"` : ""} aria-label="${esc(p.alts[j])}${pos >= 0 ? ", placée en position " + (pos + 1) : ""}"><span class="n">${pos >= 0 ? pos + 1 : ""}</span><span class="th">${thumb(TAUREF[p.keys[j]])}</span>${cls ? `<span class="tag" style="margin-left:auto;font-weight:800">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button>`; }).join("")}</div><div class="row"><button type="button" class="btn ghost" data-clear>Effacer l'ordre</button><span class="lead">Touche une image placée pour la retirer.</span></div>`;
@@ -1465,6 +1581,21 @@ function renderPart(it, k, root) {
     const chosen = v || [], ord = order(id + k, p.items.length), solved = checked && r && r.ok;
     h += `<div class="loopd"><span class="lhead" aria-hidden="true">▶</span><div class="lslot fixed"><span class="n">1</span><span>${p.start}</span></div>${p.items.map((_, i) => { const j = chosen[i], cls = checked && j !== undefined ? (j === i ? "is-ok" : "is-bad") : ""; return `<div class="larr" aria-hidden="true">↓</div><button type="button" class="lslot ${j !== undefined ? "filled" : ""} ${cls}" data-slot="${i}" ${j === undefined ? "disabled" : ""} aria-label="Case ${i + 2} : ${j !== undefined ? esc(p.items[j]) + ". Toucher pour retirer." : "vide"}"><span class="n">${i + 2}</span><span>${j !== undefined ? p.items[j] : `<span class="muted">…</span>`}</span>${cls ? `<span class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button>`; }).join("")}<p class="lret">↺ ${solved ? p.back + " : retour à la case 1." : "puis retour à la case 1 : la boucle est bouclée."}</p></div>
       <div class="bank">${ord.filter(j => !chosen.includes(j)).map(j => `<button type="button" class="order-item" data-j="${j}"><span class="n">+</span><span>${p.items[j]}</span></button>`).join("")}</div><p class="lead">Touche une étiquette pour la placer dans la première case libre. Touche une case remplie pour la vider.</p>`;
+  }
+  if (p.t === "chain") {
+    const n = p.slots.length, all = p.items.concat(p.extra || []), cur = v || [], ord = qord(id + "#" + k, all.length), used = cur.filter(x => x !== undefined && x !== null);
+    h += `<ol class="chain">${p.slots.map((sl, i) => { const j = cur[i], has = j !== undefined && j !== null, cls = checked && has ? (j === i ? "is-ok" : "is-bad") : "", nm = GK[sl] || sl; return `<li class="crow"><span class="ck">${nm}</span><button type="button" class="cslot ${has ? "filled" : ""} ${cls}" data-cs="${i}" ${has ? "" : "disabled"} aria-label="${esc(nm)} : ${has ? esc(all[j]) + ". Toucher pour retirer." : "case vide"}"><span>${has ? all[j] : `<span class="muted">…</span>`}</span>${cls ? `<span class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button></li>`; }).join("")}</ol>
+      <div class="bank cbank">${ord.filter(j => !used.includes(j)).map(j => `<button type="button" class="order-item" data-cj="${j}"><span class="n">+</span><span>${all[j]}</span></button>`).join("")}</div><p class="lead">Touche une étiquette : elle va dans la première case libre. Touche une case remplie pour la vider.${all.length > n ? " Attention : certaines étiquettes sont des pièges." : ""}</p>`;
+  }
+  if (p.t === "place") {
+    const cur = v || {}, tol = p.tol || 10, ev = p.ev; let sel = box._sel; if (sel === undefined || sel === null || sel < 0 || sel >= ev.length) { sel = ev.findIndex((e, i) => cur[i] === undefined); if (sel < 0) sel = 0; }
+    box._sel = sel; if (typeof box._t !== "number") box._t = p.start === undefined ? Math.round((p.max + p.min) / 2 / (p.step || 5)) * (p.step || 5) : p.start;
+    const mark = i => { if (!checked || cur[i] === undefined) return ""; return Math.abs(cur[i] - ev[i].t) <= tol ? "is-ok" : "is-bad"; };
+    const why = i => { const d = cur[i] - ev[i].t; return Math.abs(d) <= tol ? "✓ Juste" : d > 0 ? "✗ trop ancien" : "✗ trop récent"; };
+    h += `<div class="pcards" role="group" aria-label="Cartes à placer">${ev.map((e, i) => `<button type="button" class="pcard ${mark(i)}" data-pc="${i}" aria-pressed="${sel === i}"><span aria-hidden="true">${e.ic}</span> ${e.nm}<span class="pv">${cur[i] !== undefined ? ` · placée à −${cur[i]} ${p.unit || "Ma"}` : " · à placer"}${mark(i) ? ` · ${why(i)}` : ""}</span></button>`).join("")}</div>
+      <div class="field"><label>Curseur : il y a… <input type="range" min="0" max="${p.max - p.min}" step="${p.step || 5}" data-pt aria-label="Date sur la frise"></label></div>
+      <div class="row"><button type="button" class="btn ghost" data-pst="-1">◀ Plus ancien</button><button type="button" class="btn ghost" data-pst="1">Plus récent ▶</button><button type="button" class="btn" data-put>📌 Placer ici</button></div>
+      <p class="readout" data-pr aria-live="polite"></p><div class="figbox" data-pf></div>`;
   }
   if (p.t === "task") h += `<p class="task ${okc}" data-task>${p.done().msg}</p>`;
   if (p.t === "phase") h += `<div class="phg">${p.rows.map((row, i) => { const cur = (v || {})[i], has = cur !== undefined, L = has && (cur & 2), R = has && (cur & 1), cls = checked && has ? (cur === row.a ? "is-ok" : "is-bad") : ""; return `<div class="phr ${cls}" role="group" aria-label="${esc(row.txt)}"><p class="pht">${row.txt}</p><div class="moon ${has ? "" : "unset"}"><button type="button" class="mh l" data-i="${i}" data-b="2" aria-pressed="${!!L}" aria-label="${esc(row.txt)} : moitié gauche, ${L ? "éclairée" : "sombre"}"></button><button type="button" class="mh r" data-i="${i}" data-b="1" aria-pressed="${!!R}" aria-label="${esc(row.txt)} : moitié droite, ${R ? "éclairée" : "sombre"}"></button></div><p class="phd">${has ? PH_TXT[cur] : "Pas encore dessinée"}</p><button type="button" class="btn ghost phz" data-i="${i}" data-b="0" aria-pressed="${has && cur === 0}">🌑 Rien d'éclairé</button>${cls ? `<p class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</p>` : ""}</div>`; }).join("")}</div><p class="lead">Touche une moitié pour l'éclairer ou l'assombrir.</p>`;
@@ -1492,6 +1623,29 @@ function renderPart(it, k, root) {
   if (p.t === "phase") $$("[data-b]", box).forEach(b => b.onclick = () => { const cur = Object.assign({}, st.v[k] || {}), i = +b.dataset.i, bit = +b.dataset.b; cur[i] = bit ? ((cur[i] || 0) ^ bit) : 0; setV(cur, true); refocus(`[data-i="${i}"][data-b="${bit}"]`); });
   if (p.t === "rows") $$(".seg button", box).forEach(b => b.onclick = () => { const cur = Object.assign({}, st.v[k] || {}); cur[+b.dataset.i] = +b.dataset.j; setV(cur, true); refocus(`[data-i="${b.dataset.i}"][data-j="${b.dataset.j}"]`); });
   if (p.t === "order") { $$(".order-item", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); const j = +b.dataset.j; const i = cur.indexOf(j); if (i >= 0) cur.splice(i, 1); else cur.push(j); setV(cur, true); refocus(`[data-j="${j}"]`); }); box.querySelector("[data-clear]").onclick = () => setV([], true); }
+  if (p.t === "chain") {
+    $$("[data-cj]", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); const i = p.slots.findIndex((s, q) => cur[q] === undefined || cur[q] === null); if (i < 0) return; cur[i] = +b.dataset.cj; setV(cur, true); if (box.querySelector("[data-cj]")) refocus("[data-cj]"); else refocus(`[data-cs="${i}"]`); });
+    $$("[data-cs]", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); cur[+b.dataset.cs] = null; setV(cur, true); refocus("[data-cj]"); });
+  }
+  if (p.t === "place") {
+    const ev = p.ev, stp = p.step || 5, span = p.max - p.min, tol = p.tol || 10, inp = box.querySelector("[data-pt]");
+    const fig = liveSVG(box.querySelector("[data-pf]"), (W, F) => {
+      const cur = st.v[k] || {}, tk = Math.max(20, F * 0.95), Lm = F * 1.2, w = W - 2 * Lm, Xp = val => Lm + (p.max - val) / span * w, yb = F * 5.2, H = yb + F * 2.8, chk = !!st.checked;
+      let g = `<rect x="0" y="0" width="${W}" height="${H.toFixed(1)}" rx="10" style="fill:#f4efe2"/>`;
+      (p.eras || []).forEach(e => { const x0 = Xp(Math.min(e.a, p.max)), x1 = Xp(Math.max(e.b, p.min)); g += `<rect x="${x0.toFixed(1)}" y="${(yb - F * 0.7).toFixed(1)}" width="${(x1 - x0).toFixed(1)}" height="${(F * 0.7).toFixed(1)}" style="fill:${e.c}"/>`; });
+      g += `<line x1="${Lm.toFixed(1)}" y1="${yb.toFixed(1)}" x2="${(Lm + w).toFixed(1)}" y2="${yb.toFixed(1)}" style="stroke:#102a33;stroke-width:2"/>`;
+      (W < F * 24 ? [p.max, Math.round((p.max + p.min) / 2), p.min] : (p.ticks || [p.max, p.min])).forEach(t => { const x = Xp(t); g += `<line x1="${x.toFixed(1)}" y1="${(yb - 5).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(yb + 5).toFixed(1)}" style="stroke:#102a33;stroke-width:1.5"/><text x="${x.toFixed(1)}" y="${(yb + F * 1.3).toFixed(1)}" text-anchor="${t === p.max ? "start" : t === p.min ? "end" : "middle"}" style="fill:#102a33;font-size:${tk.toFixed(1)}px">${t ? "−" + t + " " + (p.unit || "Ma") : "auj."}</text>`; });
+      ev.forEach((e, i) => { if (cur[i] === undefined) return; const x = Xp(cur[i]), y = F * (1.4 + (i % 3) * 1.2), good = Math.abs(cur[i] - e.t) <= tol, col = chk ? (good ? "#1f6f4a" : "#c0392b") : "#5b4a8a"; g += `<line x1="${x.toFixed(1)}" y1="${(y + F * 0.3).toFixed(1)}" x2="${x.toFixed(1)}" y2="${yb.toFixed(1)}" style="stroke:${col};stroke-width:2;stroke-dasharray:4 3"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" style="font-size:${(F * 1.15).toFixed(1)}px">${e.ic}</text>`; });
+      const xt = Xp(box._t); g += `<line x1="${xt.toFixed(1)}" y1="${(F * 0.3).toFixed(1)}" x2="${xt.toFixed(1)}" y2="${(yb + 8).toFixed(1)}" style="stroke:#c0392b;stroke-width:2.5"/>`;
+      return `<svg viewBox="0 0 ${W} ${H.toFixed(1)}" width="${W}" height="${H.toFixed(1)}" role="img" aria-label="Frise de −${p.max} ${p.unit || "Ma"} à aujourd'hui. Curseur : il y a ${box._t} ${p.unit || "Ma"}. ${ev.filter((e, i) => cur[i] !== undefined).map(e => e.nm).join(", ") || "Aucune carte placée"}.">${g}</svg>`;
+    });
+    const upd = () => { inp.value = p.max - box._t; const e = ev[box._sel]; box.querySelector("[data-pr]").innerHTML = nb(`Carte choisie : <b>${e.ic} ${e.nm}</b> · curseur : il y a <b>${box._t ? box._t + " millions d'années" : "0 an (aujourd'hui)"}</b>.`); fig.draw(); };
+    inp.oninput = () => { box._t = p.max - +inp.value; upd(); };
+    $$("[data-pst]", box).forEach(b => b.onclick = () => { box._t = Math.max(p.min, Math.min(p.max, box._t - +b.dataset.pst * stp)); upd(); });
+    $$("[data-pc]", box).forEach(b => b.onclick = () => { box._sel = +b.dataset.pc; renderPart(it, k, root); refocus(`[data-pc="${b.dataset.pc}"]`); });
+    box.querySelector("[data-put]").onclick = () => { const cur = Object.assign({}, st.v[k] || {}); cur[box._sel] = box._t; const nx = p.ev.findIndex((e, i) => cur[i] === undefined); if (nx >= 0) box._sel = nx; setV(cur, true); refocus("[data-put]"); };
+    upd();
+  }
   if (p.t === "shot") box.querySelector("[data-shot]").onclick = () => { setV(CELL.tau, true); refocus("[data-shot]"); };
   if (p.t === "loop") {
     $$(".bank [data-j]", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); cur.push(+b.dataset.j); setV(cur, true); refocus(".bank [data-j]") || refocus(`[data-slot="${cur.length - 1}"]`); });
@@ -1586,6 +1740,45 @@ function renderBilan(m) {
 Display.init(S, save);
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h && h !== S.view && VIEWS.includes(h)) go(h); });
 go(VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : (S.view || "accueil"), true);
+
+/* ===== Moreira Labs · lisibilité des schémas et barre d'onglets =====
+   (corrigé avant l'affichage : l'observateur s'exécute avant que le navigateur ne peigne l'image suivante, même pendant une animation)
+   1. Aucun texte de schéma SVG affiché sous 20 px : la taille est relevée à l'affichage, quelle que soit l'échelle du dessin.
+   2. Sur téléphone, la barre d'onglets signale par un fondu qu'elle défile, et l'onglet courant reste visible. */
+(function () {
+  "use strict";
+  const MIN = 20;
+  function fixText(t) {
+    try {
+      if (!t.textContent || !t.textContent.trim()) return;
+      const m = t.getScreenCTM && t.getScreenCTM(); if (!m) return;
+      const sc = Math.hypot(m.a, m.b); if (!sc || !isFinite(sc)) return;
+      const fs = parseFloat(getComputedStyle(t).fontSize); if (!fs) return;
+      if (fs * sc < MIN - 0.3) t.style.fontSize = (MIN / sc).toFixed(2) + "px";
+    } catch (e) {}
+  }
+  function fixSvg(svg) { if (!svg || !svg.isConnected || !svg.getClientRects().length) return; svg.querySelectorAll("text, tspan").forEach(fixText); }
+  const pending = new Set(); let raf = 0;
+  function flush() { raf = 0; pending.forEach(fixSvg); pending.clear(); }
+  function queue(svg) { pending.add(svg); if (!raf) raf = requestAnimationFrame(flush); }
+  function sweep() { document.querySelectorAll("svg").forEach(queue); }
+  function tabs() {
+    const l = document.getElementById("tabs"); if (!l) return;
+    const upd = () => { l.classList.toggle("more-r", l.scrollLeft + l.clientWidth < l.scrollWidth - 4); l.classList.toggle("more-l", l.scrollLeft > 4); };
+    l.addEventListener("scroll", upd, { passive: true }); upd();
+    new MutationObserver(() => { const c = l.querySelector("[aria-current]"); if (c && l.scrollWidth > l.clientWidth) { try { c.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {} } upd(); }).observe(l, { childList: true, subtree: true });
+    window.addEventListener("resize", upd);
+  }
+  function start() {
+    const mo = new MutationObserver(ms => { const set = new Set(); ms.forEach(m => { const n = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (!n) return; const s = n.closest ? n.closest("svg") : null; if (s) set.add(s); else if (n.querySelectorAll) n.querySelectorAll("svg").forEach(x => set.add(x)); }); set.forEach(fixSvg); });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    window.addEventListener("resize", sweep);
+    document.addEventListener("toggle", sweep, true);
+    document.addEventListener("click", () => setTimeout(sweep, 60), true);
+    sweep(); tabs();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
 
 </script>
 <footer data-signature style="text-align:center;font-size:.8rem;opacity:.75;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))">Mr Moreira · Vauban Luxembourg</footer>

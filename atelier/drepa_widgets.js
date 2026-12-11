@@ -5,7 +5,7 @@
    3. Carte schématique de l'Afrique : paludisme et fréquence de l'allèle HbS (bandes de latitude, valeurs approchées).
    4. Simulateur de sélection : fréquence de HbS sur 100 générations, avec ou sans paludisme (valeurs de survie approchées).
    Valeurs simulées ou approchées signalées ⚠. */
-Store.key = "svt2-drepanocytose-paludisme-v1";
+Store.key = "svt2-drepanocytose-paludisme-labs-v1"; // Moreira Labs : clé distincte du site svt (même origine github.io), pour ne pas mélanger les progressions
 const WID = {}, LIVE = {};
 const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
 const xst = () => S.x;
