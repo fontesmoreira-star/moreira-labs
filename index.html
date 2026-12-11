@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moreira Labs · versions retravaillées des activités</title>
+<meta name="description" content="Versions retravaillées des activités interactives de SVT, EIST et Enseignement scientifique.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123d2a'/%3E%3Cpath d='M20 12c0 14 24 26 24 40M44 12c0 14-24 26-24 40' stroke='%236fcf97' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 22h18M23 42h18M27 32h10' stroke='%23eaf5ee' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#eff4f1;--surface:#fff;--ink:#0f2d36;--muted:#46626c;--line:#bfd2d4;--svt:#1f6b45;--svt-soft:#dbeee2;--svt-band:#123d2a;--eist:#0b6170;--eist-soft:#d7ecee;--es:#0a6a76;--es-soft:#d9eef0;--band-ink:#eef6f2;--band-muted:#b5d3c6;--warn:#8a4b00;--warn-soft:#fff1dc;--focus:#f2b705;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0b171b;--surface:#12242a;--ink:#e4eff1;--muted:#a3bac1;--line:#2f4a52;--svt:#6fcf97;--svt-soft:#173a28;--svt-band:#0b2a1c;--eist:#5cc6d3;--eist-soft:#123840;--es:#55c1cc;--es-soft:#123a40;--band-ink:#e4f2ea;--band-muted:#93c2a6;--warn:#f3b562;--warn-soft:#3a2a12;color-scheme:dark}}
+*{box-sizing:border-box}
+html{font-size:21px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;line-height:1.5}
+h1,h2,h3{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.2;margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.band{background:var(--svt-band);color:var(--band-ink);padding:1.2rem 0 1.4rem}
+.band .eyebrow{margin:0 0 .3rem;color:var(--band-muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:max(20px,.95rem)}
+.band h1{font-size:2rem}
+.band p.sub{margin:.4rem 0 0;color:var(--band-muted)}
+main{padding:1.2rem 0 2rem;display:grid;gap:1.2rem}
+.box{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:14px;padding:.8rem 1rem}
+.box .lab{margin:0 0 .2rem;font-weight:800;color:var(--warn)}
+.box p{margin:.2rem 0}
+.box a{color:var(--warn);font-weight:700}
+section{display:grid;gap:.7rem}
+section h2{font-size:1.25rem;color:var(--c);border-left:6px solid var(--c);padding-left:.6rem}
+.c-svt{--c:var(--svt);--cs:var(--svt-soft)} .c-eist{--c:var(--eist);--cs:var(--eist-soft)} .c-es{--c:var(--es);--cs:var(--es-soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:.8rem}
+.card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:.9rem 1rem;display:grid;gap:.5rem;align-content:start}
+.card h3{font-size:1.1rem}
+.card p{margin:0;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.2rem}
+a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1rem;border-radius:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--c);background:var(--c);color:var(--surface)}
+a.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+footer{color:var(--muted);padding:1rem 0 calc(1.5rem + env(safe-area-inset-bottom,0px));text-align:center}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><p class="eyebrow">Mr Moreira · Lycée Français Vauban, Luxembourg</p><h1>Moreira Labs</h1><p class="sub">Les versions retravaillées des dernières activités de chaque niveau, en test avant de remplacer celles du site habituel.</p></div></header>
+<main class="wrap">
+  <div class="box" role="note"><p class="lab">⚠ Version de travail</p><p>Ces activités sont des copies modifiées. Le site utilisé en classe reste <a href="https://fontesmoreira-star.github.io/svt/">fontesmoreira-star.github.io/svt</a>, qui n'a pas été modifié. Les activités de 4e ne sont pas reprises ici.</p></div>
+  <section class="c-eist" aria-label="5e EIST · Mission 7"><h2>5e EIST · Mission 7</h2><div class="cards">
+    <article class="card"><h3>Le cycle de vie de la mouche</h3><p>QCM mélangés et distracteurs rééquilibrés · consignes et fiche mémo raccourcies · « version exigeante » · critère « jour » plus fiable.</p><div class="links"><a class="btn" href="5e/mission-7/reproduction/cycle-mouche.html">▶ Ouvrir la version retravaillée</a><a class="btn ghost" href="https://fontesmoreira-star.github.io/svt/5e/mission-7/reproduction/cycle-mouche.html">Version d'origine</a></div></article>
+  </div></section>
+  <section class="c-svt" aria-label="3e SVT · Diversité et évolution des êtres vivants"><h2>3e SVT · Diversité et évolution des êtres vivants</h2><div class="cards">
+    <article class="card"><h3>Symbioses et co-évolution (activité 8)</h3><p>Deux raisonnements « je vois / je sais / j'en déduis » à construire avec des étiquettes · fiche mémo en 5 phrases · schéma du lichen lisible.</p><div class="links"><a class="btn" href="3e/vivant-evolution/ch3-diversite-evolution/symbioses-coevolution.html">▶ Ouvrir la version retravaillée</a><a class="btn ghost" href="https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/symbioses-coevolution.html">Version d'origine</a></div></article>
+    <article class="card"><h3>L'histoire de la vie sur Terre (activité 7)</h3><p>Nouveau défi : l'élève place lui-même six événements sur la frise · dates retirées des propositions · fiche mémo en 5 phrases.</p><div class="links"><a class="btn" href="3e/vivant-evolution/ch3-diversite-evolution/histoire-de-la-vie.html">▶ Ouvrir la version retravaillée</a><a class="btn ghost" href="https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/histoire-de-la-vie.html">Version d'origine</a></div></article>
+  </div></section>
+  <section class="c-svt" aria-label="2nde SVT · Thème 1"><h2>2nde SVT · Thème 1</h2><div class="cards">
+    <article class="card"><h3>The levels of biodiversity (DNL)</h3><p>Contenu inchangé · bouton « Start » dès l'accueil, onglets toujours visibles, textes à 20 px minimum.</p><div class="links"><a class="btn" href="2nde/theme-1/echelles-biodiversite/biodiversity-levels-dnl.html">▶ Ouvrir la version retravaillée</a><a class="btn ghost" href="https://fontesmoreira-star.github.io/svt/2nde/theme-1/echelles-biodiversite/biodiversity-levels-dnl.html">Version d'origine</a></div></article>
+    <article class="card"><h3>Drépanocytose et paludisme (activité 5.1)</h3><p>« Le savais-tu ? » précisé (protection des seuls hétérozygotes HbA // HbS) · QCM mélangés et rééquilibrés.</p><div class="links"><a class="btn" href="2nde/theme-1/forces-evolutives/drepanocytose-paludisme.html">▶ Ouvrir la version retravaillée</a><a class="btn ghost" href="https://fontesmoreira-star.github.io/svt/2nde/theme-1/forces-evolutives/drepanocytose-paludisme.html">Version d'origine</a></div></article>
+  </div></section>
+  <section class="c-es" aria-label="Terminale · Enseignement scientifique · Thème 3"><h2>Terminale · Enseignement scientifique · Thème 3</h2><div class="cards">
+    <article class="card"><h3>L'œil, un témoin de l'évolution</h3><p>La synthèse guidée devient un raisonnement à assembler (avec étiquettes pièges) · schéma de l'œil corrigé (repère 1, « Lumière → »).</p><div class="links"><a class="btn" href="terminale/theme-3/3-2-evolution-grille-lecture/oeil-temoin-evolution.html">▶ Ouvrir la version retravaillée</a><a class="btn ghost" href="https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-2-evolution-grille-lecture/oeil-temoin-evolution.html">Version d'origine</a></div></article>
+    <article class="card"><h3>Des traces de l'évolution dans notre anatomie</h3><p>QCM mélangés, distracteurs fondés sur des conceptions erronées (lamarckisme, finalisme).</p><div class="links"><a class="btn" href="terminale/theme-3/3-2-evolution-grille-lecture/traces-evolution-anatomie.html">▶ Ouvrir la version retravaillée</a><a class="btn ghost" href="https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-2-evolution-grille-lecture/traces-evolution-anatomie.html">Version d'origine</a></div></article>
+  </div></section>
+</main>
+<footer class="wrap">Aucune donnée n'est envoyée : les réponses restent sur l'appareil de l'élève. · Mr Moreira · Vauban Luxembourg</footer>
+</body>
+</html>
