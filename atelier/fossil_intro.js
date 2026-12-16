@@ -127,7 +127,7 @@
       o += '<g opacity="' + f1(s.chrono) + '"><circle cx="' + TX + '" cy="' + f1(ty) + '" r="46" fill="none" stroke="#b3261e" stroke-width="5" stroke-dasharray="10 6"/><circle cx="' + AX + '" cy="' + f1(ay2) + '" r="36" fill="none" stroke="#b3261e" stroke-width="5" stroke-dasharray="10 6"/>';
       o += txt(TX, ty + 46 + fs * 1.1, "① Trilobite : mort en premier", fs, "middle", "#7d1a14") + txt(985, top(s, 6, AX) - 14, "② Ammonite : morte après", fs, "end", "#7d1a14") + '</g>';
     }
-    if (s.tag) o += txt(cam[0] - cam[2] / 2 + fs * .5, cam[1] - cam[2] * .3 + fs * 1.3, s.tag, fs, "start");
+    if (s.tag) o += txt(cam[0] - cam[2] / 2 + fs * .5, cam[1] - cam[2] * .3 + fs * 1.75, s.tag, fs, "start");
     return o;
   }
 
@@ -179,7 +179,7 @@
   $("fossNext").addEventListener("click", function () { playing = false; go(cur + 1, true); });
   $("fossRe").addEventListener("click", function () { playing = true; go(0, true); });
   function collapse(c) { $("fossCard").hidden = c; $("fossMini").hidden = !c; }
-  $("fossGo").addEventListener("click", function () { playing = false; ui(); sset("1"); collapse(true); try { main.scrollIntoView({ block: "start" }); } catch (e) {} });
+  $("fossGo").addEventListener("click", function () { playing = false; ui(); sset("1"); collapse(true); try { $("fossMini").scrollIntoView({ block: "start" }); } catch (e) {} });
   $("fossOpen").addEventListener("click", function () { collapse(false); go(0, false); try { sec.scrollIntoView({ block: "start" }); } catch (e) {} });
   document.addEventListener("visibilitychange", function () { if (document.hidden && playing) { playing = false; ui(); } });
   window.addEventListener("resize", function () { if (!$("fossCard").hidden) render(); });

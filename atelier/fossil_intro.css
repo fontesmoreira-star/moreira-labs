@@ -20,6 +20,6 @@
 .foss-go{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
 .foss-go button{background:var(--key);border-color:var(--key);color:#fff;font-size:1.05rem}
 .foss-src{color:var(--muted);font-size:1rem}
-.foss-mini{display:flex}
+.foss-mini{display:flex;scroll-margin-top:calc(132px + env(safe-area-inset-top,0px))}
 .foss-mini button{width:100%;text-align:left}
 @media (prefers-reduced-motion: reduce){.foss-bar i{transition:none}}
