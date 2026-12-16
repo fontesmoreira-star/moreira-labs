@@ -1,0 +1,25 @@
+/* ===== Moreira Labs · Introduction animée : sédimentation, fossilisation, superposition ===== */
+.foss{margin-top:1.1rem}
+.foss-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;display:grid;gap:.8rem}
+.foss-card h2{font-size:1.45rem}
+.foss-lead{color:var(--muted)}
+.foss-stage{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#cfe9f2;touch-action:manipulation}
+.foss-stage svg{display:block;width:100%;height:auto;aspect-ratio:1000/600}
+.foss-cap{display:grid;gap:.35rem;border-left:6px solid var(--info);background:var(--info-soft);border-radius:10px;padding:.7rem .9rem;min-height:6.2em}
+.foss-cap.key{border-left-color:var(--key);background:var(--key-soft)}
+.foss-cap .lab{font-weight:800;font-size:1rem;color:var(--info)}
+.foss-cap.key .lab{color:var(--key)}
+.foss-cap p{font-size:1.05rem;line-height:1.45}
+.foss-bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.foss-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.foss-ctrl{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.foss-ctrl button,.foss-go button,.foss-mini button{min-height:48px;min-width:48px;padding:0 .9rem;border-radius:12px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);font-weight:700;font-size:1rem}
+.foss-ctrl button.main{background:var(--accent);color:var(--accent-ink)}
+.foss-ctrl button:disabled{opacity:.45;cursor:default}
+.foss-ctrl .num{margin-left:auto;font-weight:700;color:var(--muted)}
+.foss-go{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.foss-go button{background:var(--key);border-color:var(--key);color:#fff;font-size:1.05rem}
+.foss-src{color:var(--muted);font-size:1rem}
+.foss-mini{display:flex}
+.foss-mini button{width:100%;text-align:left}
+@media (prefers-reduced-motion: reduce){.foss-bar i{transition:none}}
